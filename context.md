@@ -10,6 +10,8 @@ Sieve collects publicly available data about what has happened in government:
 
 **Interface:** agents (including weaker models) query a local database, so a user's own LLM can answer questions like "why is this park dirty?" with cited evidence.
 
+**`examples.md`:** sample user queries paired with the answers Sieve should give. It sets the target format: plain English, lead with the answer, short lines, a source on each claim (e.g. `[CF 26-1077]`). It's for format only, and some numbers in it are made up.
+
 ## Data sources: scrape limits (probed 2026-12-12)
 
 - **Votes (CVVS)**: usable. `cityclerk.lacity.org` has no robots.txt. POST `cvvs/search/results.cfm` (filter values are quoted, e.g. `'All'`), then GET `resultsreport.cfm?sort=...` in the same cookie session to get a plain-text export with cf#, item, ayes/noes/absent, district and full description. Both cap at about 500 rows, so query one meeting at a time (`sessiondate` list goes back to 2003-07-01; about 2,786 meetings, about 1.5 hours). Results give counts only. Per-member votes: `member_new`/`member_old` with `vote=2` (No) or `3` (Absent) per member; Yes is the remainder. Detail text: `description.cfm?voteid=`.
