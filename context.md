@@ -17,7 +17,7 @@ Sieve collects publicly available data about what has happened in government:
 - **Budget / payroll (controllerdata.lacity.org)**: usable, Socrata, crawl-delay 1, updated weekly. `uyzw-yi8n` budget and expenditures, `3ctd-sjrm` expenditures by month, `g9h8-fvhu` payroll. data.lacity.org also has Open Budget appropriations FY2010-25 (`5242-pnmt`) and campaign expenditures (`5mrt-4zhe`).
 - **PDFs (`cityclerk.lacity.org/onlinedocs/{yr}/...pdf`)**: fetchable on S3, but there's no directory listing, so URLs must come from somewhere else.
 - **Meetings (PrimeGov)**: JSON works without auth, but robots.txt is `Disallow: /`. About 20 requests (one per year) get the meeting lists. Agenda contents need one more request per meeting, which means thousands.
-- **Council files (LMS, lms.lacity.gov)**: off limits. robots.txt `Disallow: /` plus an AWS WAF challenge. The old CFMS search form loads but returns nothing. Route: ask the City Clerk or file a CPRA request.
+- **Council files (LMS, lms.lacity.gov)**: about 170k files. robots.txt `Disallow: /` plus an AWS WAF silent JS challenge (plain HTTP gets `202` + `x-amzn-waf-action: challenge`). The old CFMS search form loads but returns nothing. No council-file dataset on data.lacity.org.
 - **Join key**: council file number (e.g. `24-0600`), present in CVVS rows.
 
 ## Data map
@@ -48,4 +48,5 @@ flowchart LR
 - Scraping order: (1) Controller budget/expenditures, (2) council votes, (3) 311 stored raw on disk. Test a handful end to end before any bulk run; no large-scale scraping without explicit user authorization.
 - Deferred: campaign contributions and project-delay causes (probably extracted from meeting records later, possibly with model calls).
 - Acquire everything losslessly into the raw archive and avoid hardcoding (source details, column lists, schema). Loading only a subset into the database is fine for now.
-- PrimeGov (lacity.primegov.com, meeting agendas): scrape despite robots.txt `Disallow: /` (user decision 2026-12-12). Honest UA, at most 1 request/s. This does not extend to sites with logins or bot challenges (e.g. LMS).
+- PrimeGov (lacity.primegov.com, meeting agendas): scrape despite robots.txt `Disallow: /` (user decision 2026-12-12). Honest UA, at most 1 request/s. This does not extend to other sites with logins or bot challenges.
+- LMS (lms.lacity.gov, council files): allowed to pull (user decision 2026-12-12, with City Clerk permission; Clerk has no bulk interface yet). Real browser (Playwright) passes the WAF challenge as designed: no token forging, stealth plugins or IP rotation. Honest UA, one IP, at most 1 request/s. Stop at any CAPTCHA or block. Prefer the app's JSON API, saved raw. Test at 10/100/1,000 files before the bulk run.
