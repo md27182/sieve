@@ -1,3 +1,1 @@
-When you are prompted and the prompt includes useful context about the project, add it to the project's context.md file. Keep the additions short and sweet, that file will stop being useful if it is too verbose.
-
-@context.md
+When you are prompted and the prompt includes useful context about the project, add it to the project's context.md file. Keep the additions short and sweet, that file will stop being useful it it is too verbose. Any time you add something to context.md, merge your version of the file with what's on origin and push it. This will keep the context.md file up to date on everyone's personal machine.
