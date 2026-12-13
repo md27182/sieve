@@ -59,14 +59,14 @@ note = "Elected officials' salaries"
 [[dataset]]
 id = "pggv-e4fn"
 group = "Money"
-status = "later"
-note = "Checkbook LA vendor payments; large, needs bulk method"
+status = "planned"
+note = "Checkbook LA vendor payments since 2006, one part per month of transaction_date"
 
 [[dataset]]
 id = "p37u-c75r"
 group = "Money"
-status = "later"
-note = "Full ledger; large, needs bulk method"
+status = "planned"
+note = "Full ledger (appropriations, expenditures, revenues), one part per fiscal_period"
 
 [[dataset]]
 id = "pxeu-7j74"
@@ -160,7 +160,7 @@ name = "Agenda attachments (PrimeGov)"
 group = "Council"
 status = "planned"
 job = "primegov-attachments"
-note = "Reports, motions and letters attached to agenda items. First: City Council meetings 2024-2026."
+note = "Reports, motions and letters attached to agenda items. City Council meetings 2026 (21,228 documents)."
 
 [[other]]
 name = "Council file PDFs (onlinedocs)"

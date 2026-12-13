@@ -71,7 +71,7 @@ def socrata_sample(client: Client, domain: str, dataset: str, rng: random.Random
     if snap is not None:
         meta = json.loads((snap / "manifest.jsonl").read_text().splitlines()[-1])
         if not meta.get("where"):  # a full snapshot, not a subset
-            rows = [r for p in raw.row_files(snap) for r in json.loads(p.read_bytes())]
+            rows = [r for p in raw.row_files(snap) for r in json.loads(raw.read(p))]
             return rng.sample(rows, min(N, len(rows))), len(rows), f"local snapshot {snap.name}"
     total = _survey_rows(dataset) or socrata.count(client, domain, dataset)
     offset = rng.randint(0, max(0, total - N))

@@ -45,7 +45,7 @@ def load_all(db) -> dict[str, int]:
             meta = json.loads((snap / "metadata.json").read_bytes())
             cast = _casters(meta)
             n = 0
-            for r in (row for p in raw.row_files(snap) for row in json.loads(p.read_bytes())):
+            for r in (row for p in raw.row_files(snap) for row in json.loads(raw.read(p))):
                 props = {"_dataset": f"{g['domain']}/{g['dataset']}", "_snapshot": snap.name}
                 for k, v in r.items():
                     if v is None:

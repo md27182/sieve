@@ -8,6 +8,7 @@ and an entry in that dataset's manifest.jsonl.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.parse
 
@@ -87,8 +88,9 @@ def _months(start: str, end: str) -> list[tuple[str, str]]:
 
 
 def snapshot_by_month(client: Client, domain: str, dataset: str, column: str,
-                      where: str | None = None, max_parts: int | None = None, log=print) -> dict:
-    """Large datasets: one request per calendar month of `column`, plus one for rows where it is null.
+                      where: str | None = None, max_parts: int | None = None, log=print, by: str = "month") -> dict:
+    """Large datasets: one request per calendar month of `column` (by="month"), or per distinct value
+    of `column` (by="value", for datasets without a date), plus one for rows where it is null.
     Each part's row count is checked against the server, and the parts must add up to the total.
     A stopped full run (RUNNING.json left behind) is resumed: parts already saved with the right
     row count are kept, the rest are fetched into the same snapshot folder."""
@@ -108,11 +110,20 @@ def snapshot_by_month(client: Client, domain: str, dataset: str, column: str,
         meta_url = f"https://{domain}/api/views/{dataset}.json"
         raw.save(source, "metadata.json", client.get(meta_url), meta_url)
     total = count(client, domain, dataset, where)
-    q = {"$select": f"min({column}) AS lo, max({column}) AS hi"}
-    if where:
-        q["$where"] = where
-    span = json.loads(client.get(f"https://{domain}/resource/{dataset}.json?" + urllib.parse.urlencode(q)))[0]
-    parts = [(f"rows-{a[:7]}.json", f"{column} >= '{a}' AND {column} < '{b}'") for a, b in _months(span["lo"], span["hi"])]
+    if by == "value":
+        q = {"$select": f"{column} AS v", "$group": column, "$order": column, "$limit": 50000}
+        if where:
+            q["$where"] = where
+        vals = [r["v"] for r in json.loads(client.get(f"https://{domain}/resource/{dataset}.json?"
+                                                       + urllib.parse.urlencode(q))) if "v" in r]
+        lit = lambda v: v if re.fullmatch(r"-?\d+(\.\d+)?", v) else "'" + v.replace("'", "''") + "'"
+        parts = [(f"rows-{re.sub(r'[^A-Za-z0-9._-]', '_', v)}.json", f"{column} = {lit(v)}") for v in vals]
+    else:
+        q = {"$select": f"min({column}) AS lo, max({column}) AS hi"}
+        if where:
+            q["$where"] = where
+        span = json.loads(client.get(f"https://{domain}/resource/{dataset}.json?" + urllib.parse.urlencode(q)))[0]
+        parts = [(f"rows-{a[:7]}.json", f"{column} >= '{a}' AND {column} < '{b}'") for a, b in _months(span["lo"], span["hi"])]
     parts.append(("rows-null.json", f"{column} IS NULL"))
     got = 0
     todo = parts[:max_parts] if max_parts else parts
@@ -132,16 +143,24 @@ def snapshot_by_month(client: Client, domain: str, dataset: str, column: str,
         n = count(client, domain, dataset, w)
         got += _fetch_part(client, domain, dataset, source, name, w, n) if n else 0
         elapsed = time.time() - started
-        fresh = i - sum(1 for nm, _ in todo[:i] if nm in kept)
-        note(done=i, est_total_s=elapsed / fresh * (len(todo) - len(kept)) if fresh else None)
+        fresh_rows = got - sum(kept.values())  # estimate by rows, since parts vary hugely in size
+        note(done=i, est_total_s=elapsed + elapsed / fresh_rows * max(0, total - got) if fresh_rows > 1000 else None)
         log(f"  {name}: {n:,} rows in {time.time() - t:.0f}s ({got:,}/{total:,} so far)")
     progress.unlink()
     complete = max_parts is None or max_parts >= len(parts)
     if not complete:
         (raw.ROOT / source / "TEST.json").write_text(json.dumps({"parts": len(todo), "of": len(parts), "rows": got,
                                                                   "seconds": round(time.time() - started)}))
+    live = None
     if complete and got != total:
-        raise RuntimeError(f"{domain}/{dataset}: parts add to {got:,}, dataset has {total:,}")
+        # A live dataset can grow while we download. Each part was checked against the server when
+        # fetched; accept the snapshot if the total now falls between the start and end counts.
+        end_total = count(client, domain, dataset, where)
+        if not (min(total, end_total) <= got <= max(total, end_total)):
+            raise RuntimeError(f"{domain}/{dataset}: parts add to {got:,}; dataset had {total:,} at start, "
+                               f"{end_total:,} at end")
+        live = {"rows_at_start": total, "rows_at_end": end_total}
+        log(f"  live dataset: {total:,} rows at start, {end_total:,} at end, saved {got:,}")
     if complete:
-        raw.mark_complete(source, rows=got, where=where, partition_by=column)
+        raw.mark_complete(source, rows=got, where=where, partition_by=column, **({"live": live} if live else {}))
     return {"source": source, "rows": got, "total": total, "complete": complete}

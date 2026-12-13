@@ -6,6 +6,8 @@
   snapshot-by-month DOMAIN DATASET DATE_COLUMN [MAX_PARTS]
                                   same, for large datasets: one request per month (MAX_PARTS = test run)
   samples                         a few hundred random rows per expected dataset -> samples/
+  snapshot-by-value DOMAIN DATASET COLUMN [MAX_PARTS]   same, one part per distinct value (no date column)
+  compress DATASET...             gzip row files of the named datasets' finished snapshots (checksum-verified)
   primegov-meetings FROM TO        save PrimeGov meeting lists for years FROM..TO
   primegov-agendas FROM TO [LIMIT] save HTML agendas (skips ones on disk)
   primegov-attachments FROM TO [TITLE_PREFIX] [LIMIT]
@@ -41,6 +43,18 @@ def main(argv: list[str]) -> int:
     elif cmd == "snapshot-by-month" and len(args) >= 3:
         print(socrata.snapshot_by_month(Client(timeout=600), args[0], args[1], args[2],
                                         max_parts=int(args[3]) if len(args) > 3 else None))
+    elif cmd == "snapshot-by-value":
+        print(socrata.snapshot_by_month(Client(timeout=600), args[0], args[1], args[2], by="value",
+                                        max_parts=int(args[3]) if len(args) > 3 else None))
+    elif cmd == "compress":
+        from . import raw
+        tb = ta = 0
+        if not args:
+            raise SystemExit("name the dataset ids to compress, e.g. compress pggv-e4fn")
+        for c in sorted(p for ds in args for p in raw.ROOT.glob(f"socrata/*/{ds}/*/COMPLETE.json")):
+            b, a = raw.compress(c.parent)
+            tb, ta = tb + b, ta + a
+        print(f"compressed {tb / 1e9:.2f} GB -> {ta / 1e9:.2f} GB")
     elif cmd == "primegov-meetings":
         print(primegov.meeting_lists(Client(), range(int(args[0]), int(args[1]) + 1)))
     elif cmd == "primegov-agendas":

@@ -42,7 +42,7 @@ def _downloads() -> dict[str, dict]:
         done = [s for s in snaps if (s / "COMPLETE.json").exists()]
         running = [s for s in snaps if (s / "RUNNING.json").exists()]
         s = running[-1] if running else done[-1] if done else snaps[-1]
-        files = list(s.glob("rows*.json"))
+        files = raw.row_files(s)
         rec = {"bytes": sum(f.stat().st_size for f in files), "when": s.name[:8]}
         if (s / "RUNNING.json").exists():
             r = json.loads((s / "RUNNING.json").read_text())
