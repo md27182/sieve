@@ -1,0 +1,301 @@
+department_name,subdept_code,subdepartment_name,prog_code,program_name,source_fund_code,source_fund_name,account_code,account_name,appropriation,fiscal_year,expense_type,dept_code
+Housing and Community Investment,S06,Affordable Housing Trust Fund,4360,Affordable Housing Trust Fund,44G,Affordable Housing Trust Fund (Sch. 6),43_299,Reimbursement of General Fund Costs,240474,2016,Other,
+City Tourism,48LVL5,City Tourism,4803,City Tourism,100,General Fund,003040,Contractual Services,250000,2025,,48
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2250,General Administration and Support,100,General Fund,1010,Salaries General,2637,2015,Salaries,22
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_779,19550 W Nordhoff St 91324,0,2020,,OTHERSPF
+General Services,40LVL5,General Services,4003,Construction Forces,696,Council District 14 Real Property Trust Fund (Sch. 29),3180,Construction Materials,,2023,,40
+Other Special Purpose Funds,S54,Road Maintenance and Rehabilitation Program Special Fund,5054,Road Maintenance and Rehabilitation Program Special Fund,59V,Road Maintenance and Rehabilitation Program Special (Sch. 5),50_KHU,Active Transportation River To Rail Corridor,0,2025,,OTHERSPF
+General City Purposes,56,General City Purposes,5602,Governmental Services,100,General Fund,000701A,Council District Community Services,500000,2020,,56LVL4
+City Planning,68LVL5,City Planning,6850,General Administration and Support,100,General Fund,3040,Contractual Services,3235,2021,,68
+Wastewater Special Purpose Fund,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",70W,Wastewater Commercial Paper A Construction Fund (Sch. 14),50_DBV,HWRP AWPF Membrane Bioreactors Pilot,0,2024,,S14LVL4
+Public Works - Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7601,Construction Inspection,100,General Fund,1090,Overtime General,448654,2017,Salaries,76
+Information Technology Agency,32LVL5,Information Technology Agency,3203,3-1-1 Operations,508,Solid Waste Resources Revenue Fund (Sch. 2),1090,Overtime General,12767,2016,Salaries,32
+City Attorney,12LVL5,City Attorney,1201,Criminal and Special Litigation,100,General Fund,1020,Grant Reimbursed,990774,2014,Salaries,12
+Fire,38LVL5,Fire,3808,Emergency Medical Service,100,General Fund,1012,Salaries Sworn,110021766,2015,Salaries,38
+Housing,43LVL5,Housing,4349,Technology Support,63C,Lead Grant 12 Fund (Sch. 29),6010,Office and Administrative,,2023,,43
+City Planning,68LVL5,City Planning,6801,Citywide Planning,52D,Planning Case Processing Fund (Sch. 35),1010,Salaries General,331,2016,Salaries,68
+Transportation,94LVL5,Transportation,9405,Parking Enforcement Services,100,General Fund,1070,"Salaries, As-Needed",592750,2023,,94
+Housing,43LVL5,Housing,4301,Development and Finance,100,General Fund,001010,Salaries General,,2025,,43
+General Services,40LVL5,General Services,4012,Mail Services,100,General Fund,6010,Office and Administrative,1000,2020,,40
+City Clerk,14LVL5,City Clerk,1450,General Administration and Support,100,General Fund,1090,Overtime General,4044,2015,Salaries,14
+Fire,38LVL5,Fire,3803,Fire Suppression,60H,FY16 CCTA Grant Fund (Sch. 29),1012,Salaries Sworn,,2023,,38
+Bureau of Engineering,78LVL5,Bureau of Engineering,7804,Development Services and Permits,761,Sewer Capital Fund (Sch. 14),6020,Operating Supplies,723,2023,,78
+Police,70LVL5,Police,7003,Specialized Investigation,100,General Fund,4310,Secret Service,190000,2020,,70
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8203,Solid Resources,567,Household Hazardous Waste Fund (Sch. 39),6010,Office and Administrative,25162,2024,,82
+Bureau of Street Services,86LVL5,Bureau of Street Services,8607,Street Improvement Construction,100,General Fund,1100,Hiring Hall Salaries,268470,2022,,86
+Public Works - Bureau of Sanitation,82LVL5,Bureau of Sanitation,8249,Technology Support,508,Solid Waste Resources Revenue Fund (Sch. 2),6010,Office and Administrative,96746,2017,Expenses,82
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,50T,Neighborhood Stabilization Program Fund (Sch. 29),2120,Printing and Binding,31,2016,Expenses,43
+Wastewater Special Purpose Fund,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",761,Sewer Capital Fund (Sch. 14),50_E88,Lag Tertiary Filter Repl,0,2019,,S14LVL4
+Bureau of Street Services,86LVL5,Bureau of Street Services,8604,Street Tree and Parkway Maintenance,206,Special Gas Tax Improvement Fund (Sch. 5),6020,Operating Supplies,1388020,2019,,86
+Animal Services,06LVL5,Animal Services,601,Animal Control and Law Enforcement,100,General Fund,3040,Contractual Services,500000,2017,Expenses,6
+Disability,65LVL5,Disability,6503,Community Affairs and Outreach,100,General Fund,2120,Printing and Binding,18000,2022,,65
+Public Works - Board of Public Works,74LVL5,Board of Public Works,7403,Public Works Accounting,46D,Citywide Recycling Trust Fund (Sch. 32),1010,Salaries General,95210,2017,Salaries,74
+City Attorney,12LVL5,City Attorney,1201,Criminal and Special Litigation,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,229649,2015,Salaries,12
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2205,Economic Development,100,General Fund,1010,Salaries General,553262,2016,Salaries,22
+Animal Services,06LVL5,Animal Services,609,Community Engagement and Partnerships,100,General Fund,3040,Contractual Services,26000,2020,,6
+Fire,38LVL5,Fire,3806,Fire Prevention,100,General Fund,1093,Overtime Constant Staffing,4225610,2022,,38
+Transportation,94LVL5,Transportation,9409,Traffic Signals and Systems,363,Special Parking Revenue Fund (Sch. 11),1090,Overtime General,,2024,,94
+General Services,40LVL5,General Services,4010,Standards and Testing Services,100,General Fund,003040,Contractual Services,8410,2025,,40
+Cultural Affairs,30LVL5,Cultural Affairs,3003,Public Art,100,General Fund,009857,Hansen Dam Fireworks Event,,2025,,30
+General Services,40LVL5,General Services,4009,Fuel and Environmental Compliance,100,General Fund,003230,Petroleum Products,700000,2025,,40
+Housing and Community Investment,43LVL5,Housing and Community Investment,4304,Strategic Planning and Policy Development,55J,Low and Moderate Income Housing Fund (Sch. 29),6010,Office and Administrative,62,2017,Expenses,43
+Personnel,66LVL5,Personnel,6604,Employee Benefits,525,City Employees Ridesharing Fund (Sch. 28),6010,Office and Administrative,59600,2019,,66
+Housing and Community Investment,43LVL5,Housing and Community Investment,4305,Rent Stabilization,440,Rent Stabilization Trust Fund (Sch. 23),6010,Office and Administrative,28327,2016,Expenses,43
+Police,70LVL5,Police,7048,Departmental Support,100,General Fund,003290,Traffic and Signal,101000,2025,,70
+Public Works - Board of Public Works,74LVL5,Board of Public Works,7405,Public Works Board and Board Secretariat,761,Sewer Capital Fund (Sch. 14),6010,Office and Administrative,4581,2014,Expenses,74
+Wastewater Special Purpose Fund,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",761,Sewer Capital Fund (Sch. 14),50_JF7,DCT Electrical Power System Modifications,0,2021,,S14LVL4
+Transportation,94LVL5,Transportation,9405,Parking Enforcement Services,100,General Fund,2120,Printing and Binding,5000,2019,,94
+Police,70LVL5,Police,7051,Internal Integrity and Standards Enforcement,100,General Fund,1010,Salaries General,8400921,2015,Salaries,70
+General City Purposes,56,General City Purposes,5699,General City Purposes - Default Program,100,General Fund,556,International Visitors Council of Los Angeles,,2023,,56LVL4
+Bureau of Street Services,86LVL5,Bureau of Street Services,8650,General Administration and Support,59C,Measure M Local Return Fund (Sch. 52),6010,Office and Administrative,3000,2023,,86
+Bureau of Street Services,86LVL5,Bureau of Street Services,8606,Pavement Preservation,206,Special Gas Tax Improvement Fund (Sch. 5),4430,Uniforms,11042,2020,,86
+Police,70LVL5,Police,7003,Specialized Investigation,55H,Regional Catastrophic Preparedness Grant FY11 (Sch. 29),1012,Salaries Sworn,8422,2015,Salaries,70
+Housing,43LVL5,Housing,4350,General Administration and Support,240,Housing Production Revolving Fund (Sch. 29),1070,"Salaries, As-Needed",699,2024,,43
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7602,Contract Compliance,100,General Fund,1100,Hiring Hall Salaries,,2023,,76
+Fire,38LVL5,Fire,3801,Arson Investigation and Counter-Terrorism,100,General Fund,1090,Overtime General,,2024,,38
+General City Purposes,56,General City Purposes,5602,Governmental Services,100,General Fund,000454,Legal Aide for Residents and Businesses - CD 9,,2025,,56LVL4
+Public Works - Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7601,Construction Inspection,57F,Sidewalk Repair Fund (Sch. 51),1010,Salaries General,722720,2017,Salaries,76
+Transportation,94LVL5,Transportation,9404,"Parking Facilities, Meters, and Operations",385,Proposition A Local Transit Assistance Fund (Sch. 26),1010,Salaries General,,2023,,94
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2202,Adult Workforce Development,100,General Fund,001010,Salaries General,,2025,,22
+Bureau of Street Services,86LVL5,Bureau of Street Services,8608,Street Improvement Engineering,100,General Fund,001090,Overtime General,132598,2025,,86
+City Administrative Officer,10LVL5,City Administrative Officer,1001,Budget Formulation and Control,41M,Systematic Code Enforcement Fee Fund (Sch. 42),1010,Salaries General,130866,2018,,10
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7650,General Administration and Support,761,Sewer Capital Fund (Sch. 14),6020,Operating Supplies,,2023,,76
+Other Special Purpose Funds,S29,Allocations from Other Governmental Agencies and Sources,2229,Allocations from Other Governmental Agencies and Sources,59N,LA County LA RISE Measure H Fund,22_299,Reimbursement of General Fund Costs,0,2020,,OTHERSPF
+City Planning,68LVL5,City Planning,6849,Technology Support,100,General Fund,6020,Operating Supplies,2841,2023,,68
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8202,Clean Water,100,General Fund,001120,Benefits Hiring Hall,144203,2025,,82
+Housing and Community Investment,43LVL5,Housing and Community Investment,4304,Strategic Planning and Policy Development,41M,Systematic Code Enforcement Fee Fund (Sch. 42),2120,Printing and Binding,165,2017,Expenses,43
+Liability Claims,59,Liability Claims,5901,Liability Claims,100,General Fund,009795,"Public Works, Street Services Liability Payouts",,2025,,59LVL4
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_B24,1701 E 41st St PMT 05710,0,2021,,OTHERSPF
+City Planning,68LVL5,City Planning,6805,Neighborhood Initiatives and Transit Oriented Planning,100,General Fund,2120,Printing and Binding,12154,2017,Expenses,68
+Council,28LVL5,Council,2801,Legislation and Policy Determination,100,General Fund,1090,Overtime General,866,2023,,28
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,262784,2018,,43
+Controller,26LVL5,Controller,2602,Financial Reporting of City and Grant Funds,100,General Fund,6010,Office and Administrative,6950,2014,Expenses,26
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,569,Housing Opportunities for Persons with AIDS Fund (Sch. 41),2130,Travel,111,2020,,43
+General Services,40LVL5,General Services,4007,Emergency Management and Special Services,100,General Fund,6010,Office and Administrative,35389,2022,,40
+Public Works - Bureau of Street Services,86LVL5,Bureau of Street Services,8606,Pavement Preservation,100,General Fund,1090,Overtime General,1661779,2017,Salaries,86
+Transportation,94LVL5,Transportation,9450,General Administration and Support,100,General Fund,2120,Printing and Binding,26985,2020,,94
+Police,70LVL5,Police,7001,Field Forces,667,Supplemental Law Enforcement Services Fund (Sch. 46),1012,Salaries Sworn,1500000,2020,,70
+General Services,40LVL5,General Services,4002,Building Maintenance,511,Stormwater Pollution Abatement (Sch. 7),6020,Operating Supplies,50000,2016,Expenses,40
+Debt Service*,S36,Bond Redemption and Interest,3936,Bond Redemption and Interest,A70,GOB Refunding Series 2011B Debt Service Fund (Sch. 36),398110,GOB Debt Service - Principal,22835000,2017,Other,
+Housing and Community Investment,43LVL5,Housing and Community Investment,4302,Affordable Housing Asset Management,53T,Neighborhood Stabilization Program 3 - WSRA (Sch. 29),3310,Transportation,318,2018,,43
+City Planning,68LVL5,City Planning,6802,Community Planning,52F,Planning Long-Range Planning Fund (Sch. 56),1090,Overtime General,209936,2024,,68
+Housing,43LVL5,Housing,4349,Technology Support,100,General Fund,001090,Overtime General,22,2025,,43
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,55A,CPUC - Gas Company Fund (Sch. 29),1010,Salaries General,945,2017,Salaries,43
+Police,70LVL5,Police,7050,General Administration and Support,885,Police Department Trust Fund (Sch. 29),1090,Overtime General,8000,2014,Salaries,70
+Other Special Purpose Funds,S54,Road Maintenance and Rehabilitation Program Special Fund,5054,Road Maintenance and Rehabilitation Program Special Fund,59V,Road Maintenance and Rehabilitation Program Special (Sch. 5),50_VIM,Mulholland Drive (23201) Bulkhead,0,2025,,OTHERSPF
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2205,Economic Development,100,General Fund,3310,Transportation,,2023,,22
+Bureau of Engineering,78LVL5,Bureau of Engineering,7803,Clean Water Infrastructure,100,General Fund,003040,Contractual Services,82671,2025,,78
+Other Special Purpose Funds,62OTHER,Non-Departmental General,62BH,Solid Waste Resources Revenue Fund,100,General Fund,620508,Solid Waste Resources Fund,0,2024,,OTHERSPF
+City Attorney,12LVL5,City Attorney,1203,Municipal Law,60K,LA County Project Invest Fund (Sch. 29),1010,Salaries General,,2024,,12
+Transportation,94LVL5,Transportation,9407,Streets and Sign Management,540,Proposition C Anti-Gridlock Transit Fund (Sch. 27),3310,Transportation,15600,2014,Expenses,94
+Animal Services,06LVL5,Animal Services,650,General Administration and Support,100,General Fund,1090,Overtime General,,2024,,6
+Board of Public Works,74LVL5,Board of Public Works,7401,Office of Community Beautification,100,General Fund,002120,Printing and Binding,17619,2025,,74
+Bureau of Street Lighting,84LVL5,Bureau of Street Lighting,8401,Design and Construction,26U,MICLA 2016 Streetlights Construction Fund (Sch. 29),1120,Benefits Hiring Hall,0,2019,,84
+Public Works - Bureau of Street Services,86LVL5,Bureau of Street Services,8602,Investigation and Enforcement,100,General Fund,3310,Transportation,114187,2016,Expenses,86
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2207,Youth Workforce Development,56E,Temporary Assistance for Needy Families Fund (Sch. 29),3040,Contractual Services,7324,2020,,22
+Mayor,46LVL5,Mayor,4601,Office of the Mayor,60F,FY17 UASI Homeland Security Grant Fund (Sch. 29),3040,Contractual Services,,2023,,46
+Housing and Community Investment,43LVL5,Housing and Community Investment,4307,Code and Rent Compliance,440,Rent Stabilization Trust Fund (Sch. 23),1090,Overtime General,10227,2021,,43
+Cultural Affairs,30LVL5,Cultural Affairs,3001,Community Arts,100,General Fund,9840,LACMA/Watts Towers Conservation,,2023,,30
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8250,General Administration and Support,100,General Fund,001100,Hiring Hall Salaries,,2025,,82
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8250,General Administration and Support,100,General Fund,3040,Contractual Services,,2023,,82
+Animal Services,06LVL5,Animal Services,0603,License Processing,100,General Fund,003040,Contractual Services,,2025,,06
+City Planning,68LVL5,City Planning,6804,Development Services,52D,Planning Case Processing Fund (Sch. 35),6010,Office and Administrative,27798,2019,,68
+Other Special Purpose Funds,S07,Stormwater Pollution Abatement Fund,5007,Stormwater Pollution Abatement,511,Stormwater Pollution Abatement Fund (Sch. 7),50_S60,San Fernando Valley Stormwater Capture Projects,0,2023,,OTHERSPF
+Other Special Purpose Funds,S06,Housing Department Affordable Housing Trust Fund,4360,Housing Department Affordable Housing Trust Fund,44G,Affordable Housing Trust Fund (Sch. 6),43_411,Unallocated,8933742,2021,,OTHERSPF
+Transportation,94LVL5,Transportation,9402,Transportation Planning and Land Use,523,Ventura/Cahuenga Corridor Plan Fund (Sch. 29),1090,Overtime General,18000,2019,,94
+Housing,43LVL5,Housing,4302,Asset Management,17A,"GOB Series 2017-A (Taxable), Prop HHH Construction (Sch. 29)",6030,Leasing,,2023,,43
+Housing and Community Investment,43LVL5,Housing and Community Investment,4301,Finance and Development,44G,Affordable Housing Trust Fund (Sch. 6),2120,Printing and Binding,85,2018,,43
+Other Special Purpose Funds,S29,Allocations from Other Governmental Agencies and Sources,1229,Allocations from Other Governmental Agencies and Sources,550,City Attorney Consumer Protection Fund (Sch. 29),12_299,Reimbursement of General Fund Costs,1927351,2021,,OTHERSPF
+Bureau of Engineering,78LVL5,Bureau of Engineering,7805,Mobility,100,General Fund,3090,Field Equipment Expense,8490,2020,,78
+Other Special Purpose Funds,S51,Sidewalk Repair Fund,5011,Sidewalk Repair Fund,57F,Sidewalk Repair Fund (Sch. 51),50_VAV,Sidewalk Repair Contractual Services,106817,2023,,OTHERSPF
+Other Special Purpose Funds,S23,Rent Stabilization Trust Fund,4323,Rent Stabilization Trust Fund,440,Rent Stabilization Trust Fund (Sch. 23),43_900,Contract Programming - Systems Upgrades,310500,2020,,OTHERSPF
+Zoo,87LVL5,Zoo,8701,Animal General Care,40E,Zoo Enterprise Trust Fund (Sch. 44),3040,Contractual Services,55000,2021,,87
+Bureau of Engineering,78LVL5,Bureau of Engineering,7805,Mobility,540,Proposition C Anti-Gridlock Transit Fund (Sch. 27),1090,Overtime General,300973,2022,,78
+Housing and Community Investment,43LVL5,Housing and Community Investment,4311,Program Operations,45C,Traffic Safety Education Program Fund (Sch. 29),1010,Salaries General,180265,2021,,43
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,440,Rent Stabilization Trust Fund (Sch. 23),3040,Contractual Services,30160,2017,Expenses,43
+Police,70LVL5,Police,7003,Specialized Investigation,15N,GOB Series 2002A 911/P/F Construction Fund (Sch. 29),1012,Salaries Sworn,167335,2014,Salaries,70
+Fire,38LVL5,Fire,3803,Fire Suppression,100,General Fund,1012,Salaries Sworn,172614420,2014,Salaries,38
+Board of Public Works,74LVL5,Board of Public Works,7405,Public Works Board and Board Secretariat,347,Street Lighting Maintenance Assessment Fund (Sch. 19),1010,Salaries General,157281,2023,,74
+Housing,43LVL5,Housing,4305,Rent Stabilization,440,Rent Stabilization Trust Fund (Sch. 23),1010,Salaries General,5541150,2022,,43
+El Pueblo de Los Angeles,33LVL5,El Pueblo de Los Angeles,3302,Marketing and Events,737,El Pueblo de Los Angeles Historical Monument Fund (Sch. 43),6010,Office and Administrative,610,2021,,33
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2250,General Administration and Support,43F,CDD Section 108 Loan Guarantee Fund (Sch. 29),6030,Leasing,12249,2018,,22
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7650,General Administration and Support,100,General Fund,6010,Office and Administrative,54737,2021,,76
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_386,7200-7220 Foothill Bl Tujunga,0,2024,,OTHERSPF
+Board of Public Works,74LVL5,Board of Public Works,7403,Public Works Accounting,57F,Sidewalk Repair Fund (Sch. 51),1010,Salaries General,167766,2023,,74
+Building and Safety,08LVL5,Building and Safety,0850,General Administration and Support,100,General Fund,001010,Salaries General,2777,2025,,08
+Mayor,46LVL5,Mayor,4601,Office of the Mayor,100,General Fund,003040,Contractual Services,,2025,,46
+Disability,65LVL5,Disability,6550,General Administration and Support,100,General Fund,6010,Office and Administrative,6081,2021,,65
+Police,70LVL5,Police,7006,Specialized Enforcement and Protection,100,General Fund,003040,Contractual Services,7029386,2025,,70
+Fire,38LVL5,Fire,3808,Emergency Medical Service,100,General Fund,6020,Operating Supplies,26665,2017,Expenses,38
+Housing,43LVL5,Housing,4311,Program Operations,100,General Fund,001090,Overtime General,,2025,,43
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_486,2001 N Soto St 90031,0,2021,,OTHERSPF
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,815,Municipal Housing Finance Fund (Sch. 48),1090,Overtime General,22,2020,,43
+Police,70LVL5,Police,7049,Technology Support,100,General Fund,7300,"Furniture, Office, and Technical Equipment",840000,2016,Equipment,70
+Public Works - Bureau of Street Lighting,84LVL5,Bureau of Street Lighting,8401,Design and Construction,51Q,Measure R Local Return Fund (Sch. 49),1090,Overtime General,229430,2015,Salaries,84
+City Administrative Officer,10LVL5,City Administrative Officer,1005,Office of Public Accountability,100,General Fund,6010,Office and Administrative,18210,2016,Expenses,10
+Bureau of Engineering,78LVL5,Bureau of Engineering,7812,Sidewalks and Complete Streets,57F,Sidewalk Repair Fund (Sch. 51),1010,Salaries General,1720025,2020,,78
+Transportation,94LVL5,Transportation,9401,Sustainable Transportation,49C,Permit Parking Program Revenue Fund (Sch. 29),1010,Salaries General,648070,2021,,94
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7601,Construction Inspection,100,General Fund,1090,Overtime General,447654,2020,,76
+Information Technology Agency,32LVL5,Information Technology Agency,3207,Systems Development and Support,100,General Fund,1070,"Salaries, As-Needed",1547,2015,Salaries,32
+General Services,40LVL5,General Services,4003,Construction Forces,100,General Fund,001101,Hiring Hall Construction,,2025,,40
+Transportation,94LVL5,Transportation,9413,Major Project Coordination,528,Mobile Source Air Pollution Reduction Fund (Sch. 10),1010,Salaries General,100757,2021,,94
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2250,General Administration and Support,57W,Workforce Innovation and Opportunity Act Fund (Sch. 22),6030,Leasing,273440,2022,,22
+General Services,40LVL5,General Services,4002,Building Maintenance,100,General Fund,6010,Office and Administrative,106673,2022,,40
+Other Special Purpose Funds,S39,Household Hazardous Waste Special Fund,5039,Household Hazardous Waste Special Fund,567,Household Hazardous Waste Fund (Sch. 39),50_299,Reimbursement of General Fund Costs,444007,2023,,OTHERSPF
+Information Technology Agency,32LVL5,Information Technology Agency,3209,Network Engineering and Operations,44A,Workforce Investment Act Fund (Sch. 22),,Communication Services,8618,2014,Special,32
+Public Works - Board of Public Works,74LVL5,Board of Public Works,7403,Public Works Accounting,760,Sewer Operations & Maintenance Fund (Sch. 14),3040,Contractual Services,8868,2014,Expenses,74
+Bureau of Street Services,86LVL5,Bureau of Street Services,8699,Bureau of Street Services - Default Program,100,General Fund,3040,Contractual Services,,2023,,86
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2249,Technology Support,43F,CDD Section 108 Loan Guarantee Fund (Sch. 29),1010,Salaries General,12163,2016,Salaries,22
+Public Works - Board of Public Works,74LVL5,Board of Public Works,7403,Public Works Accounting,100,General Fund,6010,Office and Administrative,19644,2015,Expenses,74
+Bureau of Engineering,78LVL5,Bureau of Engineering,7805,Mobility,206,Special Gas Tax Improvement Fund (Sch. 5),3040,Contractual Services,12911,2024,,78
+Transportation,94LVL5,Transportation,9403,Transportation Infrastructure and Project Delivery,100,General Fund,3310,Transportation,6000,2019,,94
+Aging,02LVL5,Aging,0202,Family Caregiver Services,100,General Fund,001010,Salaries General,12380,2025,,02
+General City Purposes,56,General City Purposes,5602,Governmental Services,100,General Fund,823,Fire Police Pension Defrayal,,2024,,56LVL4
+City Planning,68LVL5,City Planning,6849,Technology Support,100,General Fund,3040,Contractual Services,91118,2022,,68
+City Planning,68LVL5,City Planning,6803,Historic Resources,100,General Fund,3040,Contractual Services,30000,2015,Expenses,68
+Police,70LVL5,Police,7049,Technology Support,100,General Fund,1012,Salaries Sworn,5822700,2015,Salaries,70
+Transportation,94LVL5,Transportation,9407,Streets and Sign Management,206,Special Gas Tax Improvement Fund (Sch. 5),3350,Paint and Sign Maintenance and Repairs,1234543,2024,,94
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8249,Technology Support,511,Stormwater Pollution Abatement Fund (Sch. 7),1010,Salaries General,292822,2022,,82
+Cultural Affairs,30LVL5,Cultural Affairs,3004,Grants Program,480,Arts and Cultural Facilities & Services Fund (Sch. 24),3040,Contractual Services,71329,2020,,30
+Other Special Purpose Funds,S24,Arts and Cultural Facilities and Services Trust Fund,3024,Arts and Cultural Facilities and Services Trust Fund,480,Arts and Cultural Facilities & Services Fund (Sch. 24),30_849,Disability Trust Fund - DEAFestival,0,2023,,OTHERSPF
+"Civil, Human Rights and Equity",15LVL5,"Civil, Human Rights and Equity",1599,"Civil, Human Rights and Equity - Default Program",100,General Fund,001070,"Salaries, As-Needed",,2025,,15
+Housing and Community Investment,43LVL5,Housing and Community Investment,4301,Finance and Development,815,Municipal Housing Finance Fund (Sch. 48),3310,Transportation,3351,2016,Expenses,43
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,108920,2014,Salaries,43
+Bureau of Street Services,86LVL5,Bureau of Street Services,8650,General Administration and Support,100,General Fund,006010,Office and Administrative,117341,2025,,86
+Mayor,46LVL5,Mayor,4601,Office of the Mayor,44A,Workforce Investment Act Fund (Sch. 29),1010,Salaries General,258245,2015,Salaries,46
+City Planning,68LVL5,City Planning,6805,Neighborhood Initiatives and Transit Oriented Planning,52F,Planning Long-Range Planning Fund (Sch. 56),1010,Salaries General,161609,2023,,68
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7650,General Administration and Support,540,Proposition C Anti-Gridlock Transit Fund (Sch. 27),3040,Contractual Services,500,2024,,76
+General Services,40LVL5,General Services,4002,Building Maintenance,760,Sewer Operations & Maintenance Fund (Sch. 14),3040,Contractual Services,22000,2024,,40
+Housing,43LVL5,Housing,4349,Technology Support,100,General Fund,003040,Contractual Services,21094,2025,,43
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2250,General Administration and Support,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,488253,2016,Salaries,22
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,45C,Traffic Safety Education Program Fund (Sch. 29),6010,Office and Administrative,596,2017,Expenses,43
+Public Works - Bureau of Engineering,78LVL5,Bureau of Engineering,7803,Clean Water Infrastructure,761,Sewer Capital Fund (Sch. 14),3030,Construction Expense,9536,2016,Expenses,78
+Wastewater Special Purpose Fund,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",70W,Wastewater Commercial Paper A Construction Fund (Sch. 14),50_AKJ,NOS Rehab Unit 9 - Aliso to 6th,0,2025,,S14LVL4
+Transportation,94LVL5,Transportation,9409,Traffic Signals and Systems,100,General Fund,1010,Salaries General,3144886,2022,,94
+General City Purposes,56,General City Purposes,5602,Governmental Services,100,General Fund,835,Office of International Trade (1),540000,2019,,56LVL4
+Housing,43LVL5,Housing,4311,Program Operations,100,General Fund,001010,Salaries General,,2025,,43
+Information Technology Agency,32LVL5,Information Technology Agency,3207,Enterprise Applications,100,General Fund,007300,"Furniture, Office, and Technical Equipment",,2025,,32
+Neighborhood Empowerment,47LVL5,Neighborhood Empowerment,4704,Neighborhood Council Administrative Support,44B,Department of Neighborhood Empowerment Fund (Sch. 18),3040,Contractual Services,275000,2017,Expenses,47
+Information Technology Agency,32LVL5,Information Technology Agency,3210,Data Engineering and Cybersecurity Operations,100,General Fund,1090,Overtime General,65000,2024,,32
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2249,Technology Support,100,General Fund,002130,Travel,,2025,,22
+General City Purposes,56,General City Purposes,5699,General City Purposes - Default Program,100,General Fund,870,CD13 Council Fee Subsidy,,2024,,56LVL4
+Board of Public Works,74LVL5,Board of Public Works,7401,Office of Community Beautification,100,General Fund,6020,Operating Supplies,151514,2018,,74
+Public Works - Board of Public Works,74LVL5,Board of Public Works,7401,Office of Community Beautification,760,Sewer Operations & Maintenance Fund (Sch. 14),3040,Contractual Services,300000,2015,Expenses,74
+City Planning,68LVL5,City Planning,6801,Citywide Planning,100,General Fund,003040,Contractual Services,,2025,,68
+Housing and Community Investment,43LVL5,Housing and Community Investment,4306,Multi-family Residential Code Enforcement,41M,Systematic Code Enforcement Fee Fund (Sch. 42),1010,Salaries General,18470577,2020,,43
+Human Resources Benefits,61,Human Resources Benefits,6107,Human Resources Benefits,100,General Fund,9100,Unemployment Insurance,3800000,2023,,61LVL4
+Transportation,94LVL5,Transportation,9499,Transportation - Default Program,100,General Fund,1010,Salaries General,,2024,,94
+Housing and Community Investment,43LVL5,Housing and Community Investment,4304,Strategic Planning and Policy Development,54K,Healthy Homes 1 Fund (Sch. 29),2120,Printing and Binding,1,2018,,43
+Transportation,94LVL5,Transportation,9406,Parking Citation Processing Services,100,General Fund,1070,"Salaries, As-Needed",1040882,2017,Salaries,94
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7602,Contract Compliance,540,Proposition C Anti-Gridlock Transit Fund (Sch. 27),6010,Office and Administrative,0,2019,,76
+City Planning,68LVL5,City Planning,6802,Community Planning,52F,Planning Long-Range Planning Fund (Sch. 56),6010,Office and Administrative,13070,2023,,68
+Other Special Purpose Funds,62OTHER,Non-Departmental General,62BI,Sidewalk Repair Fund,100,General Fund,62057F,Sidewalk Repair Fund,18815422,2019,,OTHERSPF
+Housing,43LVL5,Housing,4349,Technology Support,100,General Fund,001010,Salaries General,91952,2025,,43
+Transportation,94LVL5,Transportation,9406,Parking Citation Processing Services,100,General Fund,4430,Uniforms,9095,2021,,94
+El Pueblo de Los Angeles,33LVL5,El Pueblo de Los Angeles,3348,Property Management,737,El Pueblo de Los Angeles Historical Monument Fund (Sch. 43),3310,Transportation,200,2016,Expenses,33
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2205,Economic Development,57D,CRA Non-Housing Bond Proceeds Fund (Sch. 29),6030,Leasing,0,2018,,22
+Proposition A Local Transit Assistance Fund,S26,Proposition A Local Transit Assistance Fund,9462,Proposition A Local Transit Assistance Fund,385,Proposition A Local Transit Assistance Fund (Sch. 26),94_A30,Arts District/6th Street Metro Station EIR,381000,2022,,S26LVL4
+Other Special Purpose Funds,S05,Special Gas Tax Improvement Fund,5005,Special Gas Tax Street Improvements,59V,Road Maintenance and Rehabilitation Program Special (Sch. 5),50_KHJ,Sepulveda Blvd Tunnel Cleaning & Safety Maintenance,0,2021,,OTHERSPF
+Capital Finance Administration,53,Capital Finance Administration,53BF,Wastewater,761,Sewer Capital Fund (Sch. 14),354,MICLA 2016-B (Real Property),1818136,2018,,53LVL4
+Housing,43LVL5,Housing,4311,Program Operations,440,Rent Stabilization Trust Fund (Sch. 23),1010,Salaries General,,2023,,43
+Other Special Purpose Funds,S06,Housing Department Affordable Housing Trust Fund,4360,Housing Department Affordable Housing Trust Fund,44G,Affordable Housing Trust Fund (Sch. 6),43_363,Gladys and San Julian Parks,0,2018,,OTHERSPF
+Police,70LVL5,Police,7003,Specialized Investigation,100,General Fund,3310,Transportation,,2023,,70
+City Planning,68LVL5,City Planning,6802,Community Planning,100,General Fund,3040,Contractual Services,205832,2022,,68
+City Planning,68LVL5,City Planning,6849,Technology Support,588,City Planning System Development Fund (Sch. 29),6020,Operating Supplies,7683,2018,,68
+General City Purposes,56,General City Purposes,5699,General City Purposes - Default Program,100,General Fund,204,Sister Cities International,,2024,,56LVL4
+General Services,40LVL5,General Services,4004,Real Estate Services,100,General Fund,1070,"Salaries, As-Needed",150000,2020,,40
+Disability,65LVL5,Disability,6502,Computerized Information Center For the Disabled,100,General Fund,1010,Salaries General,19955,2014,Salaries,65
+Housing and Community Investment,43LVL5,Housing and Community Investment,4304,Strategic Planning and Policy Development,52P,ARRA EECBG Fund - Housing (Sch. 29),2120,Printing and Binding,4,2017,Expenses,43
+City Administrative Officer,10LVL5,City Administrative Officer,1005,Office of Public Accountability,100,General Fund,3310,Transportation,14500,2017,Expenses,10
+Housing and Community Investment,43LVL5,Housing and Community Investment,4312,Housing Strategies and Services,55J,Low and Moderate Income Housing Fund (Sch. 29),6030,Leasing,0,2020,,43
+Police,70LVL5,Police,7050,General Administration and Support,100,General Fund,4310,Secret Service,558000,2017,Expenses,70
+Zoo,87LVL5,Zoo,8701,Animal General Care,40E,Zoo Enterprise Trust Fund (Sch. 44),3160,"Maintenance Materials, Supplies and Services",144000,2023,,87
+Bureau of Street Services,86LVL5,Bureau of Street Services,8650,General Administration and Support,100,General Fund,1010,Salaries General,4488711,2019,,86
+Controller,26LVL5,Controller,2603,Audits of City Departments and Programs,100,General Fund,6010,Office and Administrative,36150,2024,,26
+Housing and Community Investment,43LVL5,Housing and Community Investment,4302,Asset Management,46X,CalHome Trust Fund (Sch. 29),1010,Salaries General,0,2019,,43
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2205,Economic Development,424,Community Development Trust Fund (Sch. 8),6030,Leasing,81420,2020,,22
+Arts and Cultural Facilities and Services Trust Fund*,S24,Arts and Cultural Facilities and Services Trust Fund,3024,Arts and Cultural Facilities and Services Trust Fund,480,Arts and Cultural Facilities & Services Fund (Sch. 24),30_210,Others (Prop K Maintenance),150000,2017,Other,
+Cultural Affairs,30LVL5,Cultural Affairs,3003,Public Art,100,General Fund,009851,Northeast Jazz Festival,,2025,,30
+Community Investment for Families,21LVL5,Community Investment for Families,2101,Community Investment,100,General Fund,003040,Contractual Services,31361164,2025,,21
+Other Special Purpose Funds,S49,Measure R Traffic Relief and Rail Expansion Fund,9460,Measure R Traffic Relief and Rail Expansion Fund,51Q,Measure R Local Return Fund (Sch. 49),94_761,Sewer Capital Fund,0,2018,,OTHERSPF
+Police,70LVL5,Police,7006,Specialized Enforcement and Protection,100,General Fund,1095,Accumulated Overtime,177102,2016,Salaries,70
+Other Special Purpose Funds,S49,Measure R Traffic Relief and Rail Expansion Fund,9460,Measure R Traffic Relief and Rail Expansion Fund,51Q,Measure R Local Return Fund (Sch. 49),94_309,Bicycle Parking/Racks,0,2024,,OTHERSPF
+Housing,43LVL5,Housing,4301,Development and Finance,815,Municipal Housing Finance Fund (Sch. 48),3310,Transportation,1509,2022,,43
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,440,Rent Stabilization Trust Fund (Sch. 23),1070,"Salaries, As-Needed",1000,2014,Salaries,43
+Bureau of Street Services,86LVL5,Bureau of Street Services,8650,General Administration and Support,59C,Measure M Local Return Fund (Sch. 52),3030,Construction Expense,50000,2023,,86
+Zoo,87LVL5,Zoo,8702,Animal Health Care,100,General Fund,006010,Office and Administrative,,2025,,87
+City Planning,68LVL5,City Planning,6804,Development Services,48R,Building and Safety Building Permit Fund (Sch. 40),1010,Salaries General,1359875,2020,,68
+Other Special Purpose Funds,S10,Mobile Source Air Pollution Reduction Trust Fund,9461,Mobile Source Air Pollution Reduction Trust Fund,528,Mobile Source Air Pollution Reduction Fund (Sch. 10),50_LWW,Electric Vehicle Infrastructure,0,2025,,OTHERSPF
+City Planning,68LVL5,City Planning,6806,Geographic Project Planning,52D,Planning Case Processing Fund (Sch. 35),6020,Operating Supplies,18057,2021,,68
+Building and Safety,08LVL5,Building and Safety,817,Residential and Commercial Code Enforcement,48R,Building and Safety Building Permit Fund (Sch. 40),1090,Overtime General,38000,2023,,8
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8203,Solid Resources,50D,Multi-Family Bulky Item Fee Fund (Sch. 50),4430,Uniforms,16401,2022,,82
+General Services,40LVL5,General Services,4010,Standards and Testing Services,41A,Street Damage Restoration Fee Fund (Sch. 47),4500,Laboratory Testing Expense,40000,2023,,40
+Fire,38LVL5,Fire,3803,Fire Suppression,62K,FY18 UASI Homeland Security Grant Fund (Sch. 29),1012,Salaries Sworn,,2024,,38
+Other Special Purpose Funds,S54,Road Maintenance and Rehabilitation Program Special Fund,5054,Road Maintenance and Rehabilitation Program Special Fund,59V,Road Maintenance and Rehabilitation Program Special (Sch. 5),50_C90,Complete Streets,0,2025,,OTHERSPF
+Wastewater Special Purpose Fund*,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",W73,WSRB Series 2012-B Subordinate Debt Service Fund (Sch. 14),508110,Principal,1485000,2016,Other,
+Housing and Community Investment,43LVL5,Housing and Community Investment,4304,Strategic Planning and Policy Development,55A,CPUC - Gas Company Fund (Sch. 29),3040,Contractual Services,1,2018,,43
+Information Technology Agency,32LVL5,Information Technology Agency,3203,Customer Engagement,342,Telecommunications Development Account (Sch. 20),2030,Communications,0,2022,,32
+Bureau of Street Services,86LVL5,Bureau of Street Services,8603,Street Sweeping,100,General Fund,6010,Office and Administrative,11926,2023,,86
+Bureau of Street Services,86LVL5,Bureau of Street Services,8608,Street Improvement Engineering,100,General Fund,002120,Printing and Binding,4800,2025,,86
+Information Technology Agency,32LVL5,Information Technology Agency,3207,Systems Development and Support,725,Convention Center Revenue Fund (Sch. 16),3040,Contractual Services,2456,2020,,32
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8249,Technology Support,48H,Los Angeles Regional Agency Trust Fund (Sch. 29),6010,Office and Administrative,0,2024,,82
+Emergency Management,35LVL5,Emergency Management,3501,Emergency Management,100,General Fund,006010,Office and Administrative,46158,2025,,35
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7601,Construction Inspection,59C,Measure M Local Return Fund (Sch. 52),1090,Overtime General,171000,2020,,76
+Other Special Purpose Funds,S18,Neighborhood Empowerment Fund,4718,Neighborhood Empowerment,44B,Department of Neighborhood Empowerment Fund (Sch. 18),471074,Atwater Village,0,2018,,OTHERSPF
+General Services,40LVL5,General Services,4008,Fleet Services,511,Stormwater Pollution Abatement Fund (Sch. 7),3090,Field Equipment Expense,94325,2020,,40
+General Services,40LVL5,General Services,4002,Building Maintenance,480,Arts and Cultural Facilities & Services Fund (Sch. 24),1100,Hiring Hall Salaries,250000,2020,,40
+General Services,40LVL5,General Services,4003,Construction Forces,550,City Attorney Consumer Protection Fund (Sch. 29),1014,Salaries  Construction Projects,,2023,,40
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,49N,Housing Small Grants & Awards Fund (Sch. 29),2130,Travel,22,2016,Expenses,43
+Cannabis Regulation,13LVL5,Cannabis Regulation,1301,Regulations and Licensing,60E,Cannabis Regulation Special Revenue Fund (Sch. 33),3040,Contractual Services,1213132,2020,,13
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,54S,LEAD Grant 10 Fund (Sch. 29),2120,Printing and Binding,0,2019,,43
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_B92,926 N Sycamore Ave Pmt 0248,0,2024,,OTHERSPF
+Police,70LVL5,Police,7051,Internal Integrity and Standards Enforcement,100,General Fund,2130,Travel,22750,2015,Expenses,70
+Proposition C Anti-Gridlock Transit Improvement Fund,S27,Proposition C Anti-Gridlock Transit Improvement Fund,9463,Proposition C Anti-Gridlock Transit Improvement Fund,540,Proposition C Anti-Gridlock Transit Fund (Sch. 27),94_990,Technology and Communications Equipment,100000,2021,,S27LVL4
+Other Special Purpose Funds,S29,Allocations from Other Governmental Agencies and Sources,2229,Allocations from Other Governmental Agencies and Sources,58E,LA Performance Partnership Pilot Fund (Sch. 29),22_299,Reimbursement of General Fund Costs,36739,2018,,OTHERSPF
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,517,Federal Emergency Shelter Grant Fund (Sch. 29),1010,Salaries General,42676,2017,Salaries,43
+City Planning,68LVL5,City Planning,6899,City Planning - Default Program,100,General Fund,1010,Salaries General,,2023,,68
+Bureau of Street Services,86LVL5,Bureau of Street Services,8606,Pavement Preservation,59C,Measure M Local Return Fund (Sch. 52),1100,Hiring Hall Salaries,,2024,,86
+Housing and Community Investment,43LVL5,Housing and Community Investment,4309,Administrative Services,424,Community Development Trust Fund (Sch. 8),1090,Overtime General,1000,2014,Salaries,43
+Bureau of Contract Administration,76LVL5,Bureau of Contract Administration,7601,Construction Inspection,100,General Fund,6010,Office and Administrative,130507,2019,,76
+Neighborhood Empowerment,47LVL5,Neighborhood Empowerment,4703,Policy and Government Relations,100,General Fund,003040,Contractual Services,5000,2025,,47
+Police,70LVL5,Police,7048,Departmental Support,100,General Fund,3010,Firearms Ammunition Other Device,46757,2022,,70
+Capital Finance Administration,53,Capital Finance Administration,53CC,Parking Enforcement,363,Special Parking Revenue Fund (Sch. 11),321,MICLA Refunding of Commercial Paper,0,2018,,53LVL4
+Housing and Community Investment,43LVL5,Housing and Community Investment,4349,Technology Support,424,Community Development Trust Fund (Sch. 8),3040,Contractual Services,12256,2019,,43
+Transportation,94LVL5,Transportation,9402,Transportation Planning and Land Use,363,Special Parking Revenue Fund (Sch. 11),1090,Overtime General,,2023,,94
+Other Special Purpose Funds,S06,Housing Department Affordable Housing Trust Fund,4360,Housing Department Affordable Housing Trust Fund,44G,Affordable Housing Trust Fund (Sch. 6),43_675,Rolland Curtis East,0,2025,,OTHERSPF
+Housing,43LVL5,Housing,4307,Code and Rent Compliance,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,,2023,,43
+Wastewater Special Purpose Fund,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",761,Sewer Capital Fund (Sch. 14),50_E52,LAG Bisulfite Fac Improvements,0,2023,,S14LVL4
+Housing and Community Investment,43LVL5,Housing and Community Investment,4350,General Administration and Support,561,HOME Investment Partnership Program Fund (Sch. 9),3040,Contractual Services,7272,2019,,43
+Bureau of Engineering,78LVL5,Bureau of Engineering,7804,Development Services and Permits,100,General Fund,1090,Overtime General,30640,2024,,78
+Capital Improvement Expenditure Program*,54M,Capital Improvement Expenditure Program,,,,,,,150180271,2012,,54
+Bureau of Street Services,86LVL5,Bureau of Street Services,8650,General Administration and Support,59C,Measure M Local Return Fund (Sch. 52),3040,Contractual Services,167664,2024,,86
+Council,28LVL5,Council,2801,Legislation and Policy Determination,688,Council District 6 Real Property Trust Fund (Sch. 29),1010,Salaries General,32690,2014,Salaries,28
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8202,Clean Water,760,Sewer Operations & Maintenance Fund (Sch. 14),1120,Benefits Hiring Hall,144203,2018,,82
+Housing and Community Investment,S06,Affordable Housing Trust Fund,4360,Affordable Housing Trust Fund,44G,Affordable Housing Trust Fund (Sch. 6),43_357,Local Funding for Affordable Housing,24500000,2017,Other,
+Ethics Commission,17LVL5,City Ethics Commission,1701,Governmental Ethics,534,City Ethics Commission Fund (Sch. 30),3040,Contractual Services,307315,2019,,17
+Police,70LVL5,Police,7004,Custody of Persons and Property,100,General Fund,1095,Accumulated Overtime,1163455,2023,,70
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8203,Solid Resources,47R,Central Recycling Transfer Station Fund (Sch. 45),3040,Contractual Services,96727,2023,,82
+Other Special Purpose Funds,62OTHER,Non-Departmental General,62BC,Multi-Family Bulky Item Revenue Fund,100,General Fund,62050D,Multi-Family Bulky Item Revenue Fund,495299,2021,,OTHERSPF
+City Attorney,12LVL5,City Attorney,1201,Criminal and Special Litigation,100,General Fund,3040,Contractual Services,825390,2021,,12
+Bureau of Sanitation,82LVL5,Bureau of Sanitation,8203,Solid Resources,508,Solid Waste Resources Revenue Fund (Sch. 2),6010,Office and Administrative,79745,2022,,82
+Other Special Purpose Funds,S53,Code Compliance Fund,3953,Code Compliance Fund,55R,Code Compliance Fund (Sch. 53),39_299,Reimbursement of General Fund Costs,553311,2020,,OTHERSPF
+Police,70LVL5,Police,7051,Internal Integrity and Standards Enforcement,100,General Fund,3090,Field Equipment Expense,1252,2014,Expenses,70
+Housing and Community Investment,43LVL5,Housing and Community Investment,4311,Monitoring and Technical Services,428,Community Service Block Grant Trust Fund (Sch. 13),6010,Office and Administrative,8707,2016,Expenses,43
+Bureau of Street Lighting,84LVL5,Bureau of Street Lighting,8402,"System Operation, Maintenance, and Repair",347,Street Lighting Maintenance Assessment Fund (Sch. 19),1010,Salaries General,7906374,2022,,84
+Information Technology Agency,32LVL5,Information Technology Agency,3210,Data Engineering and Operations,100,General Fund,7300,"Furniture, Office, and Technical Equipment",59320,2018,,32
+Personnel,66LVL5,Personnel,6609,Client Services,57W,Workforce Innovation and Opportunity Act Fund (Sch. 22),1010,Salaries General,423721,2023,,66
+Other Special Purpose Funds,S25,Arts Development Fee Trust Fund,3025,Arts Development Fee Trust Fund,516,Arts Development Fee Trust Fund (Sch. 25),30_348,9891 N San Fernando Rd 91331,0,2023,,OTHERSPF
+Disability,65LVL5,Disability,6550,General Administration and Support,100,General Fund,3040,Contractual Services,2582,2014,Expenses,65
+City Attorney,12LVL5,City Attorney,1203,Municipal Law,424,Community Development Trust Fund (Sch. 8),1010,Salaries General,211194,2014,Salaries,12
+Wastewater Special Purpose Fund*,S14,Wastewater Special Purpose Fund,5014,"Wastewater Collection, Treatment, and Disposal",W51,WSRB Series 2005-A Debt Service Fund (Sch. 14),508110,Principal,5410000,2015,Other,
+City Attorney,12LVL5,City Attorney,,,,,,,98524651,2013,,12
+Cultural Affairs,30LVL5,Cultural Affairs,3002,Marketing and Development,480,Arts and Cultural Facilities & Services Fund (Sch. 24),9494,LA Cultural Tourism and Promotion,,2023,,30
+Capital Finance Administration,53,Capital Finance Administration,53FH,Building Services,100,General Fund,343,MICLA 2012-C (Refunding of MICLAs),3818146,2020,,53LVL4
+City Administrative Officer,10LVL5,City Administrative Officer,1001,Budget Formulation and Control,100,General Fund,2120,Printing and Binding,42600,2019,,10
+Other Special Purpose Funds*,S19,Street Lighting Maintenance Assessment Fund,5019,Street Lighting Maintenance Assessment Fund,347,Street Lighting Maintenance Assessment Fund (Sch. 19),50_900,Tree Trimming,1000000,2016,Other,
+City Attorney,12LVL5,City Attorney,1250,General Administration and Support,100,General Fund,2120,Printing and Binding,11462,2022,,12
+Economic and Workforce Development,22LVL5,Economic and Workforce Development,2207,Youth Workforce Development,57W,Workforce Innovation and Opportunity Act Fund (Sch. 22),1010,Salaries General,2377123,2020,,22
+El Pueblo de Los Angeles,33LVL5,El Pueblo de Los Angeles,3348,Property Management,737,El Pueblo de Los Angeles Historical Monument Fund (Sch. 43),3310,Transportation,200,2022,,33
+Transportation,94LVL5,Transportation,9407,Streets and Sign Management,206,Special Gas Tax Improvement Fund (Sch. 5),1070,"Salaries, As-Needed",95000,2018,,94
+Other Special Purpose Funds,S20,Telecommunications Liquidated Damages & Lost Franchise Fees,3220,Telecommunications Liquidated Damages - TDA,342,Telecommunications Development Account (Sch. 20),32017_,Customer Relationship Management System,0,2020,,OTHERSPF
+Housing,43LVL5,Housing,4304,Consolidated Planning,10D,Accessible Housing Fund (Sch. 38),6030,Leasing,,2023,,43

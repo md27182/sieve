@@ -1,0 +1,18 @@
+# Which mirrored datasets go into the graph, and which columns become links.
+# Everything not listed here is still kept whole in data/raw, just not loaded.
+#
+# label:  node label for one row of the dataset (every column becomes a property)
+# links:  a column (or columns) that identifies another node; the row gets an edge to it.
+#   key   our own stable id for the linked node, filled from the row's columns
+#   props linked-node property = row column
+
+[[graph]]
+domain = "controllerdata.lacity.org"
+dataset = "uyzw-yi8n"            # City Budget and Expenditures
+label = "BudgetLine"
+
+  [[graph.links]]
+  rel = "FOR_DEPARTMENT"
+  label = "Department"
+  key = "dept:{department}"
+  props = { code = "department", name = "department_name" }
