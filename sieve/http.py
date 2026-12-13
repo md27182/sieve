@@ -10,6 +10,12 @@ import urllib.robotparser
 USER_AGENT = "sieve-research/0.1 (public-records research prototype)"
 DEFAULT_INTERVAL = 1.0  # seconds between requests to one host, unless robots.txt asks for more
 
+# Hosts whose robots.txt we knowingly do not follow, by explicit project decision. Rate limit and
+# honest user-agent still apply. Never add a host that uses login, CAPTCHA or bot challenges.
+ROBOTS_OVERRIDE = {
+    "lacity.primegov.com": "user decision 2026-12-12: public meeting agendas; robots.txt disallows all",
+}
+
 
 class RobotsDisallowed(Exception):
     pass
@@ -48,7 +54,7 @@ class Client:
 
     def get(self, url: str, data: bytes | None = None) -> bytes:
         host = urllib.parse.urlsplit(url).hostname
-        if not self._robots_for(host).can_fetch(USER_AGENT, url):
+        if host not in ROBOTS_OVERRIDE and not self._robots_for(host).can_fetch(USER_AGENT, url):
             raise RobotsDisallowed(url)
         for attempt in range(self.retries + 1):
             self._wait(host)

@@ -48,3 +48,4 @@ flowchart LR
 - Scraping order: (1) Controller budget/expenditures, (2) council votes, (3) 311 stored raw on disk. Test a handful end to end before any bulk run; no large-scale scraping without explicit user authorization.
 - Deferred: campaign contributions and project-delay causes (probably extracted from meeting records later, possibly with model calls).
 - Acquire everything losslessly into the raw archive and avoid hardcoding (source details, column lists, schema). Loading only a subset into the database is fine for now.
+- PrimeGov (lacity.primegov.com, meeting agendas): scrape despite robots.txt `Disallow: /` (user decision 2026-12-12). Honest UA, at most 1 request/s. This does not extend to sites with logins or bot challenges (e.g. LMS).
