@@ -3,27 +3,24 @@ NOTE: This file shows the FORMAT of queries and responses only. Some numbers, da
 These are examples of queries and desired responses.
 
 query: "what is the timeline for the westside mobility project"
-response: "The Westside Mobility Project plans four bike and walking routes in Council Districts 5 and 11. Design was meant to take one year, starting in 2022, but ran to at least Sept 2024. Ohio Ave is now under construction, Connect Del Rey is due in 2026, and the other two routes are paused.
+response: "The Westside Mobility Project is LA's plan for four safer bike and walking routes on the Westside. Planning was supposed to take one year and took more than two. Ohio Avenue is being built now; two of the other routes are on hold.
 
-- 2021: LA wins a $12.8M Measure M grant to build the routes. [CF 23-0388-S2]
-- July 2022: LADOT hires Toole Design Group to design all four routes: $1.1M, one year. [CF 23-0388-S2]
-- Oct 18, 2022: Public meeting on all four routes. [LADOT project page]
-- Nov 2022 - Mar 2023: Work paused after the council election so the new CD 11 office could weigh in. [CF 23-0388-S2]
-- May 10, 2023: Council extends 97 consultant contracts, including Toole's, to Jan 26, 2024. [CF 23-0388]
-- Aug 2023: Design budget cut to $969,481. [CF 23-0388-S2]
-- Jan 26, 2024: Contract expires with design unfinished. [CF 23-0388-S2]
-- June 12, 2024: Council extends the contract to Sept 26, 2024, 13-0, at no added cost. [CF 23-0388-S2]
-- 2025-26: Final design and community meetings for Ohio Ave, including an open house on Mar 12, 2026. [LADOT project page]
-- Aug 12, 2026: Council approves $1.11M for city crews to build Ohio Ave curb ramps, sidewalks and bike lane barriers, 14-0. [CF 26-1077]
+- 2019-20: LA picks a group of outside firms it can hire for planning work, including Toole Design. [CF 23-0388]
+- 2021: The city wins $12.8M in county transportation money to build the routes. [CF 23-0388-S2]
+- 2022: Toole is hired to plan the routes for $1.1M, with one year to finish. Work stops for four months after the November election. [CF 23-0388-S2]
+- 2023: Work restarts. Toole's contract is extended and its budget is cut to about $970K. [CF 23-0388, CF 23-0388-S2]
+- 2024: The contract runs out in January with the plans unfinished. In June, the City Council gives Toole until September, warning the grant could be lost otherwise. [CF 23-0388-S2]
+- 2025-26: The Ohio Ave design is finished and shown to the public, with an open house in March 2026. [LADOT project page]
+- Aug 2026: The Council approves $1.1M for city crews to build Ohio Ave ramps, sidewalks and bike lane barriers. [CF 26-1077]
 - 2026-27: Ohio Ave construction. [LADOT project page]
 
-Status by route [LADOT project page]:
-- Ohio Ave (Santa Monica to Westwood, 2.1 mi): under construction
-- Connect Del Rey (2.5 mi): construction planned for 2026
-- Santa Monica to Ballona Creek (3.8 mi): paused, pending resources
-- West LA to Del Rey (4.4 mi): paused, pending resources
+Where each route stands [LADOT project page]:
+- Ohio Ave (Santa Monica to Westwood): being built
+- Connect Del Rey (Playa Vista area): planned for 2026
+- Santa Monica to Ballona Creek: on hold
+- West LA to Del Rey: on hold
 
-Main causes of delay: the post-election pause, COVID and LADOT staff shortages. [CF 23-0388-S2]"
+Why it took so long: the post-election pause, COVID, contracts running out, and too few city staff to do the work. [CF 23-0388-S2]"
 
 query: "how much does the ohio ave bike lane cost?"
 response: "About $10.25M in total, or roughly $4.9M per mile for the 2.1-mile project. About $3.6M (35%) had been spent as of Nov 30, 2026.
