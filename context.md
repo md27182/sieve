@@ -17,7 +17,7 @@ Sieve collects publicly available data about what has happened in government:
 - **Budget / payroll (controllerdata.lacity.org)**: usable, Socrata, crawl-delay 1, updated weekly. `uyzw-yi8n` budget and expenditures, `3ctd-sjrm` expenditures by month, `g9h8-fvhu` payroll. data.lacity.org also has Open Budget appropriations FY2010-25 (`5242-pnmt`) and campaign expenditures (`5mrt-4zhe`).
 - **PDFs (`cityclerk.lacity.org/onlinedocs/{yr}/...pdf`)**: fetchable on S3, but there's no directory listing, so URLs must come from somewhere else.
 - **Meetings (PrimeGov)**: JSON works without auth, but robots.txt is `Disallow: /`. About 20 requests (one per year) get the meeting lists. Agenda contents need one more request per meeting, which means thousands.
-- **Council files (LMS, lms.lacity.gov)**: about 170k files. robots.txt `Disallow: /` plus an AWS WAF silent JS challenge (plain HTTP gets `202` + `x-amzn-waf-action: challenge`). The old CFMS search form loads but returns nothing. No council-file dataset on data.lacity.org.
+- **Council files (LMS, lms.lacity.gov)**: about 170k files. robots.txt `Disallow: /` plus AWS WAF. Plain HTTP gets `202` + `x-amzn-waf-action: challenge`; a real headless browser (Playwright, honest UA) passes the JS step but then gets a "Let's confirm you are human" CAPTCHA (probed 2026-12-12), so automated pulls are stopped until the site allowlists us. The old CFMS search form loads but returns nothing. No council-file dataset on data.lacity.org.
 - **Join key**: council file number (e.g. `24-0600`), present in CVVS rows.
 
 ## Data map
