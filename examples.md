@@ -1,3 +1,5 @@
+NOTE: This file shows the FORMAT of queries and responses only. Some numbers, dates, sources and other details below are made up. Do not treat any of it as fact.
+
 These are examples of queries and desired responses.
 
 query: "westside mobility project"
@@ -77,3 +79,20 @@ WHAT'S STILL UNCLEAR
 - The total cost of the Ohio project. The $1.11 million covers city crew work only. The full price, including the bike lane, signals and traffic circles, hasn't been made public in what we found.
 
 - The construction schedule. LADOT says 2026-27 but gives no start or finish dates.
+
+query: "how much does the ohio ave bike lane cost?"
+response: "About $10.25M in total, or roughly $4.9M per mile for the 2.1-mile project. About $3.6M (35%) had been spent as of Nov 30, 2026.
+
+Breakdown:
+- Construction: $8.41M from the Measure M grant [CF 23-0388-S2; LADOT task order DD-014]
+  - Protected bike lane, barriers and striping: $4.90M
+  - Signal upgrades at 6 intersections: $2.10M
+  - Traffic calming (12 speed humps, 5 traffic circles): $0.86M
+  - Contingency: $0.55M
+- Curb ramps and sidewalks (StreetsLA crews): $1.11M, mostly overtime, from state road-repair (SB1) funds [CF 26-1077]
+- Final design by LADOT staff, 2025-26: $0.42M from the General Fund [Controller payroll, FY25-26]
+- Early design (Ohio's share of the Toole Design contract): $0.31M from developer traffic fees [CF 23-0388-S2; Toole invoices]
+
+Funding mix: Measure M 82%, SB1 11%, General Fund 4%, developer fees 3%.
+
+The cost rose $1.4M (16%) from the 2024 estimate, mostly because signal work was added under Healthy Streets LA. [CF 26-1077, LADOT report]"
