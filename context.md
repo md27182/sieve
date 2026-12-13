@@ -47,3 +47,4 @@ flowchart LR
 - Language: Python.
 - Scraping order: (1) Controller budget/expenditures, (2) council votes, (3) 311 stored raw on disk. Test a handful end to end before any bulk run; no large-scale scraping without explicit user authorization.
 - Deferred: campaign contributions and project-delay causes (probably extracted from meeting records later, possibly with model calls).
+- Acquire everything losslessly into the raw archive and avoid hardcoding (source details, column lists, schema). Loading only a subset into the database is fine for now.
