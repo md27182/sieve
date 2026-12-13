@@ -51,14 +51,97 @@ def snapshot(client: Client, domain: str, dataset: str, where: str | None = None
 
     n = count(client, domain, dataset, where)
     if n > SINGLE_REQUEST_MAX:
-        raise TooLarge(f"{domain}/{dataset} has {n:,} rows; needs a bulk method")
+        raise TooLarge(f"{domain}/{dataset} has {n:,} rows; use partition_by=<date column>")
+    got = _fetch_part(client, domain, dataset, source, "rows.json", where, n)
+    raw.mark_complete(source, rows=got, where=where)
+    return {"source": source, "rows": got}
+
+
+def _and(*clauses: str | None) -> str | None:
+    parts = [f"({c})" for c in clauses if c]
+    return " AND ".join(parts) or None
+
+
+def _fetch_part(client: Client, domain: str, dataset: str, source: str, name: str, where: str | None, n: int) -> int:
     params = {"$select": ":*, *", "$limit": n + 1000}
     if where:
         params["$where"] = where
     url = f"https://{domain}/resource/{dataset}.json?" + urllib.parse.urlencode(params)
     body = client.get(url)
     got = len(json.loads(body))
-    raw.save(source, "rows.json", body, url, rows=got, expected_rows=n, where=where)
+    raw.save(source, name, body, url, rows=got, expected_rows=n, where=where)
     if got != n:
-        raise RuntimeError(f"{domain}/{dataset}: expected {n} rows, got {got}")
-    return {"source": source, "rows": got}
+        raise RuntimeError(f"{domain}/{dataset} {name}: expected {n} rows, got {got}")
+    return got
+
+
+def _months(start: str, end: str) -> list[tuple[str, str]]:
+    """[(first day, first day of next month), ...] covering start..end (ISO dates)."""
+    y, m = int(start[:4]), int(start[5:7])
+    out = []
+    while (y, m) <= (int(end[:4]), int(end[5:7])):
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        out.append((f"{y:04d}-{m:02d}-01T00:00:00", f"{ny:04d}-{nm:02d}-01T00:00:00"))
+        y, m = ny, nm
+    return out
+
+
+def snapshot_by_month(client: Client, domain: str, dataset: str, column: str,
+                      where: str | None = None, max_parts: int | None = None, log=print) -> dict:
+    """Large datasets: one request per calendar month of `column`, plus one for rows where it is null.
+    Each part's row count is checked against the server, and the parts must add up to the total.
+    A stopped full run (RUNNING.json left behind) is resumed: parts already saved with the right
+    row count are kept, the rest are fetched into the same snapshot folder."""
+    base = raw.ROOT / "socrata" / domain / dataset
+    stopped = sorted(p for p in base.iterdir() if (p / "RUNNING.json").exists()) if base.exists() and not max_parts else []
+    kept: dict[str, int] = {}
+    if stopped:
+        source = f"socrata/{domain}/{dataset}/{stopped[-1].name}"
+        for line in (stopped[-1] / "manifest.jsonl").read_text().splitlines():
+            e = json.loads(line)
+            if e["file"].startswith("rows") and e.get("rows") == e.get("expected_rows"):
+                kept[e["file"]] = e["rows"]
+        log(f"  resuming {stopped[-1].name}: {len(kept)} parts already saved")
+    else:
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        source = f"socrata/{domain}/{dataset}/{stamp}"
+        meta_url = f"https://{domain}/api/views/{dataset}.json"
+        raw.save(source, "metadata.json", client.get(meta_url), meta_url)
+    total = count(client, domain, dataset, where)
+    q = {"$select": f"min({column}) AS lo, max({column}) AS hi"}
+    if where:
+        q["$where"] = where
+    span = json.loads(client.get(f"https://{domain}/resource/{dataset}.json?" + urllib.parse.urlencode(q)))[0]
+    parts = [(f"rows-{a[:7]}.json", f"{column} >= '{a}' AND {column} < '{b}'") for a, b in _months(span["lo"], span["hi"])]
+    parts.append(("rows-null.json", f"{column} IS NULL"))
+    got = 0
+    todo = parts[:max_parts] if max_parts else parts
+    started = time.time()
+    progress = raw.ROOT / source / "RUNNING.json"
+
+    def note(**extra):
+        progress.write_text(json.dumps({"started": started, "updated": time.time(), "parts": len(todo),
+                                        "test": bool(max_parts), **extra}), encoding="utf-8")
+    note(done=0, est_total_s=None)
+    for i, (name, clause) in enumerate(todo, 1):
+        if name in kept and (raw.ROOT / source / name).exists():
+            got += kept[name]
+            continue
+        w = _and(where, clause)
+        t = time.time()
+        n = count(client, domain, dataset, w)
+        got += _fetch_part(client, domain, dataset, source, name, w, n) if n else 0
+        elapsed = time.time() - started
+        fresh = i - sum(1 for nm, _ in todo[:i] if nm in kept)
+        note(done=i, est_total_s=elapsed / fresh * (len(todo) - len(kept)) if fresh else None)
+        log(f"  {name}: {n:,} rows in {time.time() - t:.0f}s ({got:,}/{total:,} so far)")
+    progress.unlink()
+    complete = max_parts is None or max_parts >= len(parts)
+    if not complete:
+        (raw.ROOT / source / "TEST.json").write_text(json.dumps({"parts": len(todo), "of": len(parts), "rows": got,
+                                                                  "seconds": round(time.time() - started)}))
+    if complete and got != total:
+        raise RuntimeError(f"{domain}/{dataset}: parts add to {got:,}, dataset has {total:,}")
+    if complete:
+        raw.mark_complete(source, rows=got, where=where, partition_by=column)
+    return {"source": source, "rows": got, "total": total, "complete": complete}

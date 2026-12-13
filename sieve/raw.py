@@ -21,8 +21,16 @@ def save(source: str, name: str, payload: bytes, url: str, **meta) -> Path:
     return path
 
 
+def mark_complete(source: str, **info) -> None:
+    (ROOT / source / "COMPLETE.json").write_text(json.dumps(info), encoding="utf-8")
+
+
 def latest_snapshot(source: str) -> Path | None:
-    """Newest timestamped folder under data/raw/<source> that has rows.json."""
+    """Newest finished snapshot folder under data/raw/<source> (partial test runs are skipped)."""
     d = ROOT / source
-    snaps = sorted(p for p in d.iterdir() if (p / "rows.json").exists()) if d.exists() else []
+    snaps = sorted(p for p in d.iterdir() if (p / "COMPLETE.json").exists()) if d.exists() else []
     return snaps[-1] if snaps else None
+
+
+def row_files(snap: Path) -> list[Path]:
+    return sorted(snap.glob("rows*.json"))

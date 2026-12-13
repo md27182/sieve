@@ -44,6 +44,7 @@ flowchart LR
 - Build a local database, filled by API pulls plus polite scraping (rate-limited, honest user-agent).
 - Agents use it through a graph-shaped model, and it must work for weak models (Haiku-class), not just strong ones.
 - Storage: LatticeDB (embedded graph) for connected records: council files, votes, members, districts, departments, budget lines, documents. Raw 311 rows go in a separate table store, with only summaries in the graph.
+- Data store: raw archive (`data/raw`) and the database file live on pCloud (`pcloud:sieve`), not in git. `python -m sieve sync` uploads (add-only, checksum-checked); `python -m sieve sync-pull` fetches. Each person sets up rclone with a remote named `pcloud`.
 - Language: Python.
 - Scraping order: (1) Controller budget/expenditures, (2) council votes, (3) 311 stored raw on disk. Test a handful end to end before any bulk run; no large-scale scraping without explicit user authorization.
 - Deferred: campaign contributions and project-delay causes (probably extracted from meeting records later, possibly with model calls).

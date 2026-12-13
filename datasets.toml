@@ -1,0 +1,169 @@
+# Datasets we track, with a planned status. Download status itself is read from data/raw.
+# status: planned | deferred | blocked | later
+# Anything not listed is "not in scope (yet)".
+
+[[dataset]]
+id = "uyzw-yi8n"
+group = "Money"
+status = "planned"
+note = "Budget vs actual by department, fund, account"
+
+[[dataset]]
+id = "k4k6-bwwv"
+group = "Money"
+status = "planned"
+note = "Year-to-year budget changes"
+
+[[dataset]]
+id = "ebs9-fdwv"
+group = "Money"
+status = "planned"
+note = "Council district discretionary spending"
+
+[[dataset]]
+id = "32qm-7vr3"
+group = "Money"
+status = "planned"
+note = "Council district discretionary balances"
+
+[[dataset]]
+id = "3ctd-sjrm"
+group = "Money"
+status = "planned"
+note = "Spending by month"
+
+[[dataset]]
+id = "hfus-a659"
+group = "Money"
+status = "planned"
+note = "City revenue"
+
+[[dataset]]
+id = "5242-pnmt"
+group = "Money"
+status = "planned"
+note = "Program-level appropriations 2010-2025"
+
+[[dataset]]
+id = "g9h8-fvhu"
+group = "Money"
+status = "planned"
+note = "Payroll"
+
+[[dataset]]
+id = "i2m4-kg2v"
+group = "Money"
+status = "planned"
+note = "Elected officials' salaries"
+
+[[dataset]]
+id = "pggv-e4fn"
+group = "Money"
+status = "later"
+note = "Checkbook LA vendor payments; large, needs bulk method"
+
+[[dataset]]
+id = "p37u-c75r"
+group = "Money"
+status = "later"
+note = "Full ledger; large, needs bulk method"
+
+[[dataset]]
+id = "pxeu-7j74"
+group = "Places"
+status = "planned"
+note = "Council district boundaries"
+
+[[dataset]]
+id = "4jt3-efvk"
+group = "Places"
+status = "planned"
+note = "Parks"
+
+[[dataset]]
+id = "ax8j-dhzm"
+group = "Places"
+status = "planned"
+note = "Park facilities (2015)"
+
+[[dataset]]
+id = "nwj3-ufba"
+group = "Places"
+status = "planned"
+note = "Census by neighborhood council"
+
+[[dataset]]
+id = "b7dx-7gc3"
+group = "311"
+status = "planned"
+note = "311 requests 2024 (old format)"
+
+[[dataset]]
+id = "2cy6-i7zn"
+group = "311"
+status = "planned"
+note = "311 cases 2026 (new format)"
+
+[[dataset]]
+id = "73a2-6ar5"
+group = "311"
+status = "later"
+note = "311 cases Mar-Dec 2025 (new format)"
+
+[[dataset]]
+id = "5mrt-4zhe"
+group = "Influence"
+status = "deferred"
+note = "Campaign expenditures"
+
+[[dataset]]
+id = "4xuf-944h"
+group = "Influence"
+status = "deferred"
+note = "Projects lobbied (may cite council files)"
+
+[[dataset]]
+id = "h6ky-vznd"
+group = "Influence"
+status = "deferred"
+note = "Payments to lobbying firms"
+
+# Not on the open-data portals
+[[other]]
+name = "Council files (lms.lacity.gov)"
+group = "Council"
+status = "blocked"
+note = "robots.txt disallows all, plus a bot challenge. Needs City Clerk access or a records request. Most important for example answers."
+
+[[other]]
+name = "Council votes (CVVS)"
+group = "Council"
+status = "planned"
+job = "cvvs-votes-*"
+note = "Every voted item since July 2003: council file, tallies, district, item text. About 5-week search windows."
+
+[[other]]
+name = "Meeting lists (PrimeGov)"
+group = "Council"
+status = "downloaded"
+note = "10,318 meetings 2010-2026 with their document lists. robots.txt overridden by project decision."
+
+[[other]]
+name = "Meeting agendas (PrimeGov)"
+group = "Council"
+status = "planned"
+job = "primegov-agendas"
+note = "HTML agendas 2021-2026 (older ones partly no longer available). Items, council files, attachment links."
+
+[[other]]
+name = "Agenda attachments (PrimeGov)"
+group = "Council"
+status = "planned"
+job = "primegov-attachments"
+note = "Reports, motions and letters attached to agenda items. First: City Council meetings 2024-2026."
+
+[[other]]
+name = "Council file PDFs (onlinedocs)"
+group = "Council"
+status = "later"
+note = "Downloadable, but no listing; Internet Archive has partial URL lists."

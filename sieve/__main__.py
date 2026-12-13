@@ -3,14 +3,24 @@
   survey                          list every dataset on the LA portals with row counts -> data/survey/
   survey-filters                  count filtered views whose parent isn't public (e.g. 311 by year)
   snapshot DOMAIN DATASET [WHERE] save a dataset (or a SoQL WHERE subset) losslessly to data/raw
+  snapshot-by-month DOMAIN DATASET DATE_COLUMN [MAX_PARTS]
+                                  same, for large datasets: one request per month (MAX_PARTS = test run)
   samples                         a few hundred random rows per expected dataset -> samples/
+  primegov-meetings FROM TO        save PrimeGov meeting lists for years FROM..TO
+  primegov-agendas FROM TO [LIMIT] save HTML agendas (skips ones on disk)
+  primegov-attachments FROM TO [TITLE_PREFIX] [LIMIT]
+                                  save agenda-item documents, e.g. 2024 2026 "City Council Meeting" 100
+  votes [FROM TO [NAME]] [LIMIT]  save council vote exports (default 2003-07-01 to today), adaptive windows
+  sync [--no-db] [--dry-run]      copy data/raw, data/survey and the database to pcloud:sieve (rclone)
+  sync-pull [--no-db]             fetch them from pcloud:sieve into data/ (for collaborators)
+  status-page                     refresh the Datasets section of docs/data-map.html
   build                           rebuild data/graph from the latest snapshots of datasets in sources.toml
   budget-history NAME             run the agent tool, e.g. "parks"
 """
 import sys
 import time
 
-from . import graph, load, samples, socrata, survey, tools
+from . import cvvs, graph, load, primegov, samples, socrata, status, survey, tools
 from .http import Client
 
 
@@ -28,6 +38,34 @@ def main(argv: list[str]) -> int:
         print(socrata.snapshot(Client(), args[0], args[1], " ".join(args[2:]) or None))
     elif cmd == "samples":
         print(f"wrote {samples.build(Client())}")
+    elif cmd == "snapshot-by-month" and len(args) >= 3:
+        print(socrata.snapshot_by_month(Client(timeout=600), args[0], args[1], args[2],
+                                        max_parts=int(args[3]) if len(args) > 3 else None))
+    elif cmd == "primegov-meetings":
+        print(primegov.meeting_lists(Client(), range(int(args[0]), int(args[1]) + 1)))
+    elif cmd == "primegov-agendas":
+        print(primegov.fetch_agendas(Client(), range(int(args[0]), int(args[1]) + 1),
+                                     limit=int(args[2]) if len(args) > 2 else None))
+    elif cmd == "primegov-attachments":
+        print(primegov.fetch_attachments(Client(timeout=300), range(int(args[0]), int(args[1]) + 1),
+                                         title_prefix=args[2] if len(args) > 2 and args[2] else None,
+                                         limit=int(args[3]) if len(args) > 3 else None))
+    elif cmd == "votes":
+        import datetime as dt
+        if len(args) >= 2:
+            print(cvvs.fetch_all(Client(timeout=300), dt.date.fromisoformat(args[0]), dt.date.fromisoformat(args[1]),
+                                 job_name=args[2] if len(args) > 2 else "cvvs-votes",
+                                 limit=int(args[3]) if len(args) > 3 else None))
+        else:
+            print(cvvs.fetch_all(Client(timeout=300), limit=int(args[0]) if args else None))
+    elif cmd == "sync":
+        from . import sync
+        raise SystemExit(sync.push(db="--no-db" not in args, dry_run="--dry-run" in args))
+    elif cmd == "sync-pull":
+        from . import sync
+        raise SystemExit(sync.pull(db="--no-db" not in args))
+    elif cmd == "status-page":
+        print(f"wrote {status.write()}")
     elif cmd == "build":
         db = graph.open_db(fresh=True)
         graph.ensure_indexes(db, load.labels())

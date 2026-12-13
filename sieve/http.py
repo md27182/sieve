@@ -1,6 +1,7 @@
 """Polite HTTP client: honest user-agent, robots.txt, per-host rate limit, retries."""
 from __future__ import annotations
 
+import http.cookiejar
 import time
 import urllib.error
 import urllib.parse
@@ -28,6 +29,7 @@ class Client:
         self.retries = retries
         self._last: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def _robots_for(self, host: str):
         if host not in self._robots:
@@ -60,7 +62,7 @@ class Client:
             self._wait(host)
             req = urllib.request.Request(url, data=data, headers={"User-Agent": USER_AGENT})
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                with self._opener.open(req, timeout=self.timeout) as r:
                     return r.read()
             except urllib.error.HTTPError as e:
                 if e.code in (429, 500, 502, 503, 504) and attempt < self.retries:
