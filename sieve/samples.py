@@ -5,6 +5,7 @@ Uses the latest local snapshot when there is one; otherwise one small request at
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import glob
 import json
 import random
@@ -12,7 +13,7 @@ import re
 import urllib.parse
 from pathlib import Path
 
-from . import raw, socrata
+from . import raw, socrata, stpoc
 from .http import Client
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,6 +117,23 @@ def build(client: Client) -> Path:
                      "Totals only; per-member votes come from separate searches. | https://cityclerk.lacity.org/cvvs/search/search.cfm "
                      f"| about 500 per 7 weeks, since 2003 | {len(cols)} |")
         print(f"  council_votes_2026: {len(rows)} rows")
+    try:
+        since = dt.date.today() - dt.timedelta(days=365)
+        rows, listed = stpoc.sample(client, since)
+        cols = _write("stpoc_agendas", rows)
+        lines.append(f"| `stpoc_agendas.csv` ({len(rows)}) | CAO Street and Transportation Projects Oversight Committee: one row per agenda item, "
+                     f"meetings since {since.isoformat()}. Status, funding and staffing of street projects after approval; report PDFs linked per item. "
+                     f"| {stpoc.INDEX} | {listed} meetings listed, since 2023 | {len(cols)} |")
+        print(f"  stpoc_agendas: {len(rows)} rows")
+        docs = stpoc.fetch_documents(client, since, log=lambda *a: None)
+        cols = _write("stpoc_documents", docs)
+        lines.append(f"| `stpoc_documents.csv` ({len(docs)}) | The same STPOC meetings: every agenda, minutes and report PDF, one row per document, "
+                     "with extracted text (table columns separated by ' | '). Reports list each department's projects with scope, cost, funding, "
+                     f"percent complete and status. Low `chars` = scanned, needs OCR. PDFs kept in data/raw/cao/stpoc/. | {stpoc.INDEX} | | {len(cols)} |")
+        print(f"  stpoc_documents: {len(docs)} rows")
+    except Exception as ex:
+        lines.append(f"| (failed) stpoc_agendas | STPOC agenda items | {stpoc.INDEX} | | {type(ex).__name__} |")
+        print(f"  stpoc_agendas: FAILED {ex}")
     lines += ["", "Not included: council files themselves (lms.lacity.gov blocks automated access), meeting agendas "
               "(PrimeGov's robots.txt disallows crawling), and campaign/lobbying data (deferred)."]
     (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

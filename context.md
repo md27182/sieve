@@ -20,6 +20,7 @@ Sieve collects publicly available data about what has happened in government:
 - **PDFs (`cityclerk.lacity.org/onlinedocs/{yr}/...pdf`)**: fetchable on S3, but there's no directory listing, so URLs must come from somewhere else.
 - **Meetings (PrimeGov)**: JSON works without auth, but robots.txt is `Disallow: /`. About 20 requests (one per year) get the meeting lists. Agenda contents need one more request per meeting, which means thousands.
 - **Council files (LMS, lms.lacity.gov)**: about 170k files. robots.txt `Disallow: /` plus AWS WAF. Plain HTTP gets `202` + `x-amzn-waf-action: challenge`; a real headless browser (Playwright, honest UA) passes the JS step but then gets a "Let's confirm you are human" CAPTCHA (probed 2026-12-12), so automated pulls are stopped until the site allowlists us. The old CFMS search form loads but returns nothing. No council-file dataset on data.lacity.org.
+- **STPOC (cao.lacity.gov)**: usable. No robots.txt, and the honest user-agent works (some generic fetchers get 403). The index `content/capital/stpoc/stpoc.cfm` links each quarterly meeting page, which has the agenda PDF plus each department's project status report PDFs. This is project status after Council approval. `sieve/stpoc.py` saves all PDFs to data/raw/cao/stpoc/ and extracts text with poppler (`pdftotext`, `pdfinfo`). Some PDFs are scans and need OCR. LADOT's quarterly report lists every project with ID (e.g. DOT192 = Ohio Ave), scope, cost, funding, % design and status.
 - **Join key**: council file number (e.g. `24-0600`), present in CVVS rows.
 
 ## Data map

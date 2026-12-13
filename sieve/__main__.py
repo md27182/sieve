@@ -6,6 +6,8 @@
   snapshot-by-month DOMAIN DATASET DATE_COLUMN [MAX_PARTS]
                                   same, for large datasets: one request per month (MAX_PARTS = test run)
   samples                         a few hundred random rows per expected dataset -> samples/
+  stpoc-sample [SINCE]            CAO street-project oversight agendas, minutes and reports since SINCE (default a year ago)
+                                  -> data/raw/cao/stpoc/, samples/stpoc_agendas.csv, samples/stpoc_documents.csv
   snapshot-by-value DOMAIN DATASET COLUMN [MAX_PARTS]   same, one part per distinct value (no date column)
   compress DATASET...             gzip row files of the named datasets' finished snapshots (checksum-verified)
   primegov-meetings FROM TO        save PrimeGov meeting lists for years FROM..TO
@@ -22,7 +24,7 @@
 import sys
 import time
 
-from . import cvvs, graph, load, primegov, samples, socrata, status, survey, tools
+from . import cvvs, graph, load, primegov, samples, socrata, status, stpoc, survey, tools
 from .http import Client
 
 
@@ -40,6 +42,16 @@ def main(argv: list[str]) -> int:
         print(socrata.snapshot(Client(), args[0], args[1], " ".join(args[2:]) or None))
     elif cmd == "samples":
         print(f"wrote {samples.build(Client())}")
+    elif cmd == "stpoc-sample":
+        import datetime as dt
+        since = dt.date.fromisoformat(args[0]) if args else dt.date.today() - dt.timedelta(days=365)
+        rows, listed = stpoc.sample(Client(), since)
+        samples.OUT.mkdir(exist_ok=True)
+        samples._write("stpoc_agendas", rows)
+        print(f"wrote {len(rows)} agenda items from {len({r['meeting_date'] for r in rows})} of {listed} meetings")
+        docs = stpoc.fetch_documents(Client(), since)
+        samples._write("stpoc_documents", docs)
+        print(f"wrote {len(docs)} documents ({sum(1 for d in docs if d['chars'] < 500)} look scanned and need OCR)")
     elif cmd == "snapshot-by-month" and len(args) >= 3:
         print(socrata.snapshot_by_month(Client(timeout=600), args[0], args[1], args[2],
                                         max_parts=int(args[3]) if len(args) > 3 else None))
