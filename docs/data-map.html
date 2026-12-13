@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sieve data map</title>
+<meta name="claude:search" content="An architecture diagram of how Los Angeles city public records relate: council files, meetings, agenda items, votes, council members, districts, 311 service requests, departments and budget lines, joined on the council file number. A second figure shows a proposed ingest pipeline feeding an agent tool server. Drawn like a scientific plate in black, red and blue on white. Also called a data model, entity relationship diagram or system map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5a6070,#9aa1b0);--red:light-dark(#c1121f,#ff5c66);--blue:light-dark(#0b4f8a,#6fb0ee);--box:light-dark(#ffffff,#151a22);--rule:light-dark(#d9dce3,#2a303b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.plate{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+.fig{overflow-x:auto;border-top:2px solid var(--ink);padding-top:14px}
+svg{display:block;width:100%;height:auto;font-family:Literata,Georgia,serif}
+.fig svg{min-width:640px}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+aside{border-top:2px solid var(--ink);padding-top:14px;font-size:15px}
+aside h3{font-size:17px;margin:0 0 6px}
+aside p{margin-bottom:14px}
+.key{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.key i{flex:none;width:34px;height:18px;border:2px solid var(--blue);border-radius:4px}
+.key i.d{border-style:dashed;border-color:var(--mute)}
+.key i.h{background:var(--red);border-color:var(--red)}
+.key i.x{border:2px dashed var(--red)}
+.alt{background:light-dark(#f4f6f9,#131820)}
+ol.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0}
+ol.steps li{padding:14px 16px 16px;border-top:4px solid var(--blue);position:relative}
+ol.steps li+li{border-left:1px solid var(--rule)}
+ol.steps li.k{border-top-color:var(--red)}
+ol.steps b{display:block;font-size:17px;line-height:1.2;margin-bottom:6px}
+ol.steps span{font-size:14px;color:var(--mute);display:block}
+ol.steps em{font-style:normal;font-size:13px;color:var(--blue);display:block;margin-top:8px}
+ol.steps li.u em{color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td code{font-size:13px}
+.ok{color:var(--blue);font-weight:600}.no{color:var(--red);font-weight:600}.maybe{color:var(--mute);font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+/* svg */
+.b{fill:var(--box);stroke:var(--blue);stroke-width:2}
+.b.d{stroke:var(--mute);stroke-dasharray:6 4}
+.b.x{stroke:var(--red);stroke-dasharray:6 4}
+.hub{fill:var(--red);stroke:none}
+.n{fill:var(--ink);font-size:15px;font-weight:600}
+.s{fill:var(--mute);font-size:12px}
+.hn{fill:#fff;font-size:17px;font-weight:700}
+.hs{fill:#fff;font-size:12.5px;opacity:.92}
+.e{fill:none;stroke:var(--ink);stroke-width:1.5}
+.e.d{stroke-dasharray:5 4;stroke:var(--mute)}
+.l{fill:var(--ink);font-size:12.5px;font-style:italic;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.alt .l{stroke:light-dark(#f4f6f9,#131820)}
+.ah{fill:var(--ink)}
+.t{fill:var(--mute);font-size:12px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>Every LA record meets at the council file number</h1>
+<p class="lede">How the city's public data connects. An agent can walk from a dirty park to the vote that cut its funding, but only once the council file system can be read.</p>
+
+<div class="plate">
+<figure class="fig">
+<svg viewBox="0 0 1000 590" role="img" aria-label="Data model: the council file number is the hub. Agenda items cite it, votes are on it, documents attach to it, members move it and budget lines are amended by it. Separately, 311 requests sit in council districts, which members represent, and departments that resolve 311 requests are funded by budget lines.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+
+<!-- edges -->
+<path class="e" d="M210,70 H413" marker-end="url(#a)"/>
+<text class="l" x="312" y="62" text-anchor="middle">lists</text>
+
+<path class="e" d="M500,100 V248" marker-end="url(#a)"/>
+<text class="l" x="510" y="182">cites cf#</text>
+
+<path class="e" d="M580,250 V150 H875 V102" marker-end="url(#a)"/>
+<text class="l" x="728" y="142" text-anchor="middle">attaches</text>
+
+<path class="e" d="M790,295 H612" marker-end="url(#a)"/>
+<text class="l" x="700" y="287" text-anchor="middle">on cf#</text>
+
+<path class="e d" d="M390,282 H300 V205 H212" marker-end="url(#a)"/>
+<text class="l" x="300" y="248" text-anchor="middle">amends</text>
+
+<path class="e" d="M125,235 V328" marker-end="url(#a)"/>
+<text class="l" x="134" y="288">funds</text>
+
+<path class="e" d="M125,390 V488" marker-end="url(#a)"/>
+<text class="l" x="134" y="444">resolves</text>
+
+<path class="e" d="M210,520 H413" marker-end="url(#a)"/>
+<text class="l" x="312" y="512" text-anchor="middle">located in</text>
+
+<path class="e" d="M790,520 H587" marker-end="url(#a)"/>
+<text class="l" x="688" y="512" text-anchor="middle">represents</text>
+
+<path class="e" d="M875,488 V327" marker-end="url(#a)"/>
+<text class="l" x="884" y="412">casts</text>
+
+<path class="e d" d="M820,490 V420 H560 V342" marker-end="url(#a)"/>
+<text class="l" x="690" y="412" text-anchor="middle">moves · seconds</text>
+
+<!-- nodes -->
+<rect class="b x" x="40" y="40" width="170" height="60" rx="6"/>
+<text class="n" x="125" y="66" text-anchor="middle">Meeting</text>
+<text class="s" x="125" y="86" text-anchor="middle">PrimeGov · robots say no</text>
+
+<rect class="b d" x="415" y="40" width="170" height="60" rx="6"/>
+<text class="n" x="500" y="66" text-anchor="middle">Agenda item</text>
+<text class="s" x="500" y="86" text-anchor="middle">PrimeGov · to confirm</text>
+
+<rect class="b d" x="790" y="40" width="170" height="60" rx="6"/>
+<text class="n" x="875" y="66" text-anchor="middle">Document</text>
+<text class="s" x="875" y="86" text-anchor="middle">onlinedocs PDFs · LMS</text>
+
+<rect class="b" x="40" y="175" width="170" height="60" rx="6"/>
+<text class="n" x="125" y="201" text-anchor="middle">Budget line</text>
+<text class="s" x="125" y="221" text-anchor="middle">controllerdata.lacity.org</text>
+
+<rect class="hub" x="390" y="250" width="220" height="90" rx="8"/>
+<text class="hn" x="500" y="284" text-anchor="middle">Council file</text>
+<text class="hs" x="500" y="305" text-anchor="middle">cf# e.g. 24-0600 · join key</text>
+<text class="hs" x="500" y="324" text-anchor="middle">LMS · no API yet</text>
+
+<rect class="b" x="790" y="265" width="170" height="60" rx="6"/>
+<text class="n" x="875" y="291" text-anchor="middle">Vote</text>
+<text class="s" x="875" y="311" text-anchor="middle">CVVS · 2003 to now</text>
+
+<rect class="b" x="40" y="330" width="170" height="60" rx="6"/>
+<text class="n" x="125" y="356" text-anchor="middle">Department</text>
+<text class="s" x="125" y="376" text-anchor="middle">e.g. Rec and Parks</text>
+
+<rect class="b" x="40" y="490" width="170" height="60" rx="6"/>
+<text class="n" x="125" y="516" text-anchor="middle">311 request</text>
+<text class="s" x="125" y="536" text-anchor="middle">data.lacity.org</text>
+
+<rect class="b" x="415" y="490" width="170" height="60" rx="6"/>
+<text class="n" x="500" y="516" text-anchor="middle">Council district</text>
+<text class="s" x="500" y="536" text-anchor="middle">data.lacity.org · geo</text>
+
+<rect class="b d" x="790" y="490" width="170" height="60" rx="6"/>
+<text class="n" x="875" y="516" text-anchor="middle">Council member</text>
+<text class="s" x="875" y="536" text-anchor="middle">from votes · lacity.gov</text>
+</svg>
+<figcaption>Data model. The council file number links legislation (top and right). The neighborhood side (bottom and left) links through geography and budgets. Arrows read in the direction of the label.</figcaption>
+</figure>
+
+<aside>
+<h3>Reading the plate</h3>
+<div class="key"><i class="h"></i>The join key</div>
+<div class="key"><i></i>Open, checked 12 Dec 2026</div>
+<div class="key"><i class="d"></i>Not yet confirmed</div>
+<div class="key"><i class="x"></i>Off limits to scrapers</div>
+<p style="margin-top:14px">The council file is the one record everything cites, and it's also the one we can't read by machine yet. The new Legislative Management System (lms.lacity.gov, launched 26 Oct 2026) has no published API and returned an empty response to a script.</p>
+<p>The budget-to-department-to-311 chain on the left is the "why is this park dirty" evidence. All of it is open: 311 rows already carry the district and the council member, and the Controller publishes budget and expenditures weekly.</p>
+</aside>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>One question, walked through the data</h2>
+<p>"Why is this park so dirty?" Each step is one hop along the plate above. The red step is where the chain breaks today. Vote descriptions partly cover it.</p>
+<ol class="steps">
+<li><b>Place to district</b><span>Geocode the park and intersect it with the district boundaries.</span><em>pxeu-7j74</em></li>
+<li><b>District to 311 trend</b><span>Count complaints near the park by year and type.</span><em>MyLA311 2024: b7dx-7gc3</em></li>
+<li><b>311 to department</b><span>Which agency handles those requests.</span><em>311 field: owner</em></li>
+<li><b>Department to budget</b><span>Funding change year over year.</span><em>controllerdata: uyzw-yi8n</em></li>
+<li class="u k"><b>Budget to council file</b><span>The motion or budget action, by cf#.</span><em>LMS, no API</em></li>
+<li><b>Council file to votes</b><span>Roll call by member and date.</span><em>CVVS form</em></li>
+<li><b>Votes to members</b><span>Who voted, and who represents this district.</span><em>votes plus district</em></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Proposed pipeline</h2>
+<p>Pull what has an API, scrape politely only where the city offers nothing else, store everything keyed by cf#, and expose it to the user's own LLM as a small set of tools.</p>
+<figure class="fig">
+<svg viewBox="0 0 1000 364" role="img" aria-label="Pipeline: six sources feed three ingest paths (API pull, polite scraper, PDF text extraction), which upsert into one entity store keyed by council file number. An agent tool server queries the store and answers tool calls from the user's LLM.">
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="t" x="10" y="12">Sources</text><text class="t" x="240" y="12">Ingest</text><text class="t" x="450" y="12">Store</text><text class="t" x="670" y="12">Agent interface</text>
+
+<rect class="b x" x="10" y="20" width="170" height="44" rx="5"/><text class="n" x="95" y="47" text-anchor="middle" style="font-size:14px">PrimeGov meetings</text>
+<rect class="b" x="10" y="76" width="170" height="44" rx="5"/><text class="n" x="95" y="103" text-anchor="middle" style="font-size:14px">data.lacity.org</text>
+<rect class="b" x="10" y="132" width="170" height="44" rx="5"/><text class="n" x="95" y="159" text-anchor="middle" style="font-size:14px">Controller budget</text>
+<rect class="b" x="10" y="188" width="170" height="44" rx="5"/><text class="n" x="95" y="215" text-anchor="middle" style="font-size:14px">CVVS votes</text>
+<rect class="b x" x="10" y="244" width="170" height="44" rx="5"/><text class="n" x="95" y="271" text-anchor="middle" style="font-size:14px">LMS council files</text>
+<rect class="b d" x="10" y="300" width="170" height="44" rx="5"/><text class="n" x="95" y="327" text-anchor="middle" style="font-size:14px">onlinedocs PDFs</text>
+
+<path class="e d" d="M180,42 H238" marker-end="url(#p)"/>
+<path class="e" d="M180,98 H238" marker-end="url(#p)"/>
+<path class="e" d="M180,154 H238" marker-end="url(#p)"/>
+<path class="e" d="M180,210 H238" marker-end="url(#p)"/>
+<path class="e d" d="M180,266 H238" marker-end="url(#p)"/>
+<path class="e d" d="M180,322 H238" marker-end="url(#p)"/>
+
+<rect class="b" x="240" y="20" width="150" height="156" rx="5"/>
+<text class="n" x="315" y="88" text-anchor="middle">API pull</text><text class="s" x="315" y="108" text-anchor="middle">JSON · SODA, nightly</text>
+<rect class="b" x="240" y="188" width="150" height="100" rx="5"/>
+<text class="n" x="315" y="230" text-anchor="middle">Polite scraper</text><text class="s" x="315" y="250" text-anchor="middle">rate-limited, honest UA</text>
+<rect class="b" x="240" y="300" width="150" height="44" rx="5"/>
+<text class="n" x="315" y="327" text-anchor="middle">PDF to text</text>
+
+<path class="e" d="M390,98 H448" marker-end="url(#p)"/>
+<path class="e" d="M390,238 H448" marker-end="url(#p)"/>
+<path class="e" d="M390,322 H448" marker-end="url(#p)"/>
+<text class="l" x="419" y="88" text-anchor="middle">upsert</text>
+
+<rect class="hub" x="450" y="20" width="160" height="324" rx="8"/>
+<text class="hn" x="530" y="70" text-anchor="middle">Entity store</text>
+<text class="hs" x="530" y="92" text-anchor="middle">keyed by cf#</text>
+<g class="hs" text-anchor="middle"><text x="530" y="150">council files</text><text x="530" y="172">meetings · items</text><text x="530" y="194">votes · members</text><text x="530" y="216">districts · 311</text><text x="530" y="238">budget lines</text><text x="530" y="276">full-text index</text><text x="530" y="296">of documents</text></g>
+
+<path class="e" d="M668,182 H612" marker-end="url(#p)" marker-start="url(#p)"/>
+<text class="l" x="640" y="172" text-anchor="middle">queries</text>
+
+<rect class="b" x="670" y="80" width="170" height="204" rx="5"/>
+<text class="n" x="755" y="108" text-anchor="middle">Agent tool server</text>
+<g class="s" text-anchor="middle" style="font-family:ui-monospace,Consolas,monospace;font-size:12px"><text x="755" y="140">district_of(place)</text><text x="755" y="164">complaints_near()</text><text x="755" y="188">budget_history()</text><text x="755" y="212">files_about(topic)</text><text x="755" y="236">votes_on(cf)</text><text x="755" y="260">member(district)</text></g>
+
+<path class="e" d="M878,182 H842" marker-end="url(#p)" marker-start="url(#p)"/>
+<rect class="b d" x="880" y="137" width="110" height="90" rx="5"/>
+<text class="n" x="935" y="176" text-anchor="middle">User's</text><text class="n" x="935" y="196" text-anchor="middle">LLM</text>
+<text class="l" x="860" y="250" text-anchor="middle">tool calls</text>
+</svg>
+<figcaption>Proposed, not built. Solid boxes are reachable today. The red dashed boxes are off limits: LMS (robots.txt and a bot challenge) stays blocked until the City Clerk grants access or a records request returns a bulk export, and PrimeGov's robots.txt disallows crawling. The tool names are placeholders.</figcaption>
+</figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Sources and their status</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Source</th><th>Gives</th><th>Access</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>PrimeGov (lacity.primegov.com)</td><td>Meetings, agendas, journals</td><td><code>/api/v2/PublicPortal/ListArchivedMeetings?year=2025</code></td><td class="no">JSON works, but robots.txt disallows everything</td></tr>
+<tr><td>data.lacity.org</td><td>311 requests, district boundaries</td><td>Socrata SODA API, 50k rows a request</td><td class="ok">Open, 1 second crawl delay</td></tr>
+<tr><td>CVVS (cityclerk.lacity.org/cvvs)</td><td>Votes by member, date, cf#</td><td>Form, plus text export capped at about 500 rows</td><td class="ok">Scrapeable one meeting at a time</td></tr>
+<tr><td>LMS (lms.lacity.gov)</td><td>Council files and their history</td><td>robots.txt disallows everything, plus an AWS WAF challenge</td><td class="no">Off limits: ask the Clerk, or file a records request</td></tr>
+<tr><td>onlinedocs (cityclerk.lacity.org)</td><td>Older council file PDFs</td><td>S3, no directory listing</td><td class="maybe">Fetchable when the URL is known</td></tr>
+<tr><td>controllerdata.lacity.org</td><td>Budget, expenditures, payroll</td><td>Socrata SODA API</td><td class="ok">Open, updated weekly</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Sieve project notes, checked 12 Dec 2026. Source of truth: <code>docs/data-map.html</code> and <code>context.md</code> in the repo.</div></footer>
+
+</body>
+</html>
