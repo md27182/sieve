@@ -37,8 +37,9 @@ def _run(*args: str) -> int:
     return subprocess.call([rclone(), *args])
 
 
-def push(db: bool = True, dry_run: bool = False) -> int:
-    common = ["--exclude-if-present", "RUNNING.json", "--transfers", "4", "--stats", "30s", "--stats-one-line"]
+def push(db: bool = True, dry_run: bool = False, exclude: list[str] | None = None) -> int:
+    skip = ["--exclude-if-present", "RUNNING.json"] + [x for pat in exclude or [] for x in ("--exclude", pat)]
+    common = skip + ["--transfers", "4", "--stats", "30s", "--stats-one-line"]
     if dry_run:
         common.append("--dry-run")
     rc = 0
@@ -46,8 +47,7 @@ def push(db: bool = True, dry_run: bool = False) -> int:
         if (ROOT / sub).exists():
             rc |= _run("copy", str(ROOT / sub), f"{REMOTE}/{sub}", *common)
             if not dry_run:
-                rc |= _run("check", str(ROOT / sub), f"{REMOTE}/{sub}", "--one-way",
-                           "--exclude-if-present", "RUNNING.json")
+                rc |= _run("check", str(ROOT / sub), f"{REMOTE}/{sub}", "--one-way", *skip)
     if db:
         rc |= push_db(dry_run)
     return rc

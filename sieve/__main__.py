@@ -13,7 +13,7 @@
   primegov-attachments FROM TO [TITLE_PREFIX] [LIMIT]
                                   save agenda-item documents, e.g. 2024 2026 "City Council Meeting" 100
   votes [FROM TO [NAME]] [LIMIT]  save council vote exports (default 2003-07-01 to today), adaptive windows
-  sync [--no-db] [--dry-run]      copy data/raw, data/survey and the database to pcloud:sieve (rclone)
+  sync [--no-db] [--dry-run] [--exclude PATTERN]...  copy data/raw, data/survey and the database to pcloud:sieve (rclone)
   sync-pull [--no-db]             fetch them from pcloud:sieve into data/ (for collaborators)
   status-page                     refresh the Datasets section of docs/data-map.html
   build                           rebuild data/graph from the latest snapshots of datasets in sources.toml
@@ -74,7 +74,8 @@ def main(argv: list[str]) -> int:
             print(cvvs.fetch_all(Client(timeout=300), limit=int(args[0]) if args else None))
     elif cmd == "sync":
         from . import sync
-        raise SystemExit(sync.push(db="--no-db" not in args, dry_run="--dry-run" in args))
+        excl = [args[i + 1] for i, a in enumerate(args) if a == "--exclude" and i + 1 < len(args)]
+        raise SystemExit(sync.push(db="--no-db" not in args, dry_run="--dry-run" in args, exclude=excl))
     elif cmd == "sync-pull":
         from . import sync
         raise SystemExit(sync.pull(db="--no-db" not in args))
